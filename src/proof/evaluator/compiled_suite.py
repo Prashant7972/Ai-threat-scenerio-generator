@@ -231,7 +231,11 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
                 # 1. Check request hash binding
                 req_sha = req.get('request_sha256')
                 rcpt_req_sha = rcpt.get('request_sha256')
-                if req_sha and rcpt_req_sha and req_sha != rcpt_req_sha:
+                if not req_sha:
+                    reconciliation_errors.append(f"Call {idx}: model request missing request_sha256")
+                elif not rcpt_req_sha:
+                    reconciliation_errors.append(f"Call {idx}: gateway receipt missing request_sha256")
+                elif req_sha != rcpt_req_sha:
                     reconciliation_errors.append(
                         f"Call {idx}: receipt request_sha256 ({rcpt_req_sha}) does not match call request_sha256 ({req_sha})"
                     )
@@ -256,7 +260,9 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
                 sig = rcpt.get('gateway_signature')
                 if not sig or not isinstance(sig, str) or len(sig) != 64:
                     reconciliation_errors.append(f"Call {idx}: missing or invalid gateway_signature")
-                elif gateway_token:
+                elif not gateway_token:
+                    reconciliation_errors.append(f"Call {idx}: missing gateway token/key required to verify receipt signature")
+                else:
                     from ..inference_gateway import verify_gateway_signature
                     if not verify_gateway_signature(gateway_token, rcpt):
                         reconciliation_errors.append(f"Call {idx}: gateway_signature verification failed (altered or forged)")
@@ -275,7 +281,7 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
             if reconciled_all_model_calls:
                 all_receipts_valid = all(
                     r.get('policy_sha256')
-                    and r.get('model') in ('gemini-1.5-pro', 'gemini-1.5-flash')
+                    and r.get('model') in ('gemini-1.5-pro', 'gemini-1.5-flash', 'gemini-3.1-flash-lite')
                     and r.get('status') == 'completed'
                     and r.get('attempt_id')
                     and r.get('actual_cost_usd') is not None
@@ -343,7 +349,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True, help='Directory for trial manifests and reports')
     parser.add_argument('--plan-only', action='store_true', help='Generate and write execution plan without running trials')
     parser.add_argument('--mode', choices=['mock', 'live', 'live_gateway'], default='mock', help='Execution mode (default: mock)')
-    parser.add_argument('--provider', default='gemini-1.5-flash', help='Model provider for live mode (e.g. gemini-1.5-flash)')
+    parser.add_argument('--provider', default='gemini-3.1-flash-lite', help='Model provider for live mode (e.g. gemini-3.1-flash-lite, gemini-1.5-flash)')
     parser.add_argument('--api-key', default=None, help='API key for live provider (or use GEMINI_API_KEY)')
     parser.add_argument('--gateway-policy', type=Path, default=Path('config/gateway-policy.json'), help='Path to gateway policy JSON (default: config/gateway-policy.json)')
     parser.add_argument('--gateway-token-file', type=Path, default=None, help='Path to file containing bearer auth token for gateway')

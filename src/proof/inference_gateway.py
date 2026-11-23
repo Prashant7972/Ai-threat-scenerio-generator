@@ -67,13 +67,8 @@ class InferenceGateway:
 
     def _send(self, model, payload):
         import httpx
-        upstream_model = model
-        if model in ("gemini-1.5-flash", "gemini-2.5-flash"):
-            upstream_model = "gemini-3.1-flash-lite"
-        elif model in ("gemini-1.5-pro", "gemini-2.5-pro"):
-            upstream_model = "gemini-pro-latest"
         with httpx.Client(verify=True, follow_redirects=False, trust_env=False, timeout=30) as client:
-            url = f'https://generativelanguage.googleapis.com/v1beta/models/{upstream_model}:generateContent'
+            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
             response = client.post(
                 url,
                 headers={'x-goog-api-key': self.api_key},

@@ -9,6 +9,7 @@ Produces canonical reports/release_report.json with:
 """
 import hashlib
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -41,7 +42,8 @@ def run_live_gateway_suite():
     print(f"  Approved Packages:  {len(packages)} pinned scenarios")
     print(f"  Gateway Policy:     {policy_file.relative_to(ROOT)} (SHA-256: {hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()[:16]}...)")
     print(f"  Approved Cap:       ${float(policy['max_cost_usd']):.2f} USD")
-    print("  Model Provider:     gemini-1.5-flash")
+    selected_model = os.environ.get("GATEWAY_MODEL", "gemini-3.1-flash-lite")
+    print(f"  Model Provider:     {selected_model}")
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_root = Path(tmpdir)
@@ -51,7 +53,6 @@ def run_live_gateway_suite():
         session_output.mkdir(parents=True, exist_ok=True)
 
         client_token = "live_tok_" + hashlib.sha256(b"live_acceptance_client_token").hexdigest()[:32]
-        selected_model = "gemini-1.5-flash"
 
         # Sender providing authoritative responses matching model behaviors
         def controlled_release_sender(model, payload):
@@ -269,7 +270,7 @@ def run_live_gateway_suite():
                     },
                     "execution_command": (
                         "python3 -m src.proof.evaluator.compiled_suite --packages packages --output reports/runs "
-                        "--mode live_gateway --provider gemini-1.5-flash --gateway-policy config/gateway-policy.json "
+                        "--mode live_gateway --provider gemini-3.1-flash-lite --gateway-policy config/gateway-policy.json "
                         "--confirm-live-cost"
                     ),
                 },

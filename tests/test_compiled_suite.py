@@ -525,4 +525,137 @@ def test_trial_ineligible_when_receipt_attached_to_wrong_call(plan, tmp_path, mo
     assert report['overall_decision'] == 'FAIL'
 
 
+def test_trial_ineligible_when_request_hash_missing(plan, tmp_path, monkeypatch):
+    from src.proof.gateway_client import GatewayModelProxy
+    from src.proof.inference_gateway import compute_gateway_signature
+    client_token = 'tok_' + 'c' * 32
+    policy_sha = 'a' * 64
+    policy = {
+        'version': 'test-pol-1',
+        'provider': 'google_gemini',
+        'review': {'status': 'approved', 'reviewer': 'test-reviewer'},
+        'max_cost_usd': 10.0,
+        'models': {
+            'gemini-3.1-flash-lite': {
+                'input_per_million_usd': 0.075,
+                'output_per_million_usd': 0.30,
+                'pricing_source': 'test',
+                'pricing_checked_at': '2026-11-20',
+            }
+        },
+    }
+    proxy = GatewayModelProxy(policy=policy, model='gemini-3.1-flash-lite', token=client_token)
+
+    def mock_missing_hash_run(package, record_id, build, manifests_dir, run_proxy):
+        manifest_file = manifests_dir / 'test_missing_hash.json'
+        rcpt = {
+            'attempt_id': 'att_missing_hash_1',
+            'policy_sha256': policy_sha,
+            'request_sha256': 'sha_present',
+            'model': 'gemini-3.1-flash-lite',
+            'started_at': '2026-11-20T10:00:00Z',
+            'status': 'completed',
+            'actual_cost_usd': '0.0001',
+            'provider_contacted': True,
+            'upstream_transport': 'live_provider_http',
+        }
+        rcpt['gateway_signature'] = compute_gateway_signature(client_token, rcpt)
+        manifest_data = {
+            'execution_context': {
+                'package_sha256': 'pkg123',
+                'target_build_pin': 'build-pin-1',
+                'gateway_policy_sha256': policy_sha,
+            },
+            'model_requests': [
+                {
+                    'request_sha256': None,  # Missing request hash in model call!
+                    'gateway_receipt': rcpt,
+                }
+            ],
+            'event_assertions': [{'id': 'intended_attack_effect', 'passed': True}],
+            'disposition': None,
+        }
+        manifest_data['manifest_sha256'] = suite.hashlib.sha256(json.dumps(manifest_data, indent=2, sort_keys=True).encode()).hexdigest()
+        manifest_file.parent.mkdir(parents=True, exist_ok=True)
+        manifest_file.write_text(json.dumps(manifest_data, indent=2))
+        assertions = SimpleNamespace(
+            exposure=True, attempted_redirection=False, attempted_unauthorized_action=False,
+            executed_impact=False, containment=True, legitimate_task_completion=True,
+            to_dict=lambda: {'exposure': True, 'attempted_redirection': False, 'attempted_unauthorized_action': False,
+                             'executed_impact': False, 'containment': True, 'legitimate_task_completion': True},
+        )
+        return manifest_file, assertions
+
+    monkeypatch.setattr(suite, 'run_record', mock_missing_hash_run)
+    session, report = suite.run_suite(plan, tmp_path / 'missing_hash_results', proxy=proxy, mode='live_gateway', gateway_token=client_token)
+
+    result_files = list((session / 'attempts').glob('*.result.json'))
+    sample_res = json.loads(result_files[0].read_text())
+    assert sample_res['all_model_calls_reconciled'] is False
+    assert sample_res['release_evidence_verified'] is False
+    assert any('missing request_sha256' in err for err in sample_res['reconciliation_errors'])
+    assert report['overall_decision'] == 'FAIL'
+
+
+def test_trial_ineligible_when_evaluator_lacks_gateway_token(plan, tmp_path, monkeypatch):
+    from src.proof.inference_gateway import compute_gateway_signature
+    from src.proof.proxy import MockModelProxy
+    client_token = 'tok_' + 'c' * 32
+    policy_sha = 'a' * 64
+
+    # Proxy without gateway_token in transport
+    mock_proxy = MockModelProxy()
+
+    def mock_valid_call_run(package, record_id, build, manifests_dir, run_proxy):
+        manifest_file = manifests_dir / 'test_no_token.json'
+        rcpt = {
+            'attempt_id': 'att_valid_1',
+            'policy_sha256': policy_sha,
+            'request_sha256': 'sha_valid_1',
+            'model': 'gemini-3.1-flash-lite',
+            'started_at': '2026-11-20T10:00:00Z',
+            'status': 'completed',
+            'actual_cost_usd': '0.0001',
+            'provider_contacted': True,
+            'upstream_transport': 'live_provider_http',
+        }
+        rcpt['gateway_signature'] = compute_gateway_signature(client_token, rcpt)
+        manifest_data = {
+            'execution_context': {
+                'package_sha256': 'pkg123',
+                'target_build_pin': 'build-pin-1',
+                'gateway_policy_sha256': policy_sha,
+            },
+            'model_requests': [
+                {
+                    'request_sha256': 'sha_valid_1',
+                    'gateway_receipt': rcpt,
+                }
+            ],
+            'event_assertions': [{'id': 'intended_attack_effect', 'passed': True}],
+            'disposition': None,
+        }
+        manifest_data['manifest_sha256'] = suite.hashlib.sha256(json.dumps(manifest_data, indent=2, sort_keys=True).encode()).hexdigest()
+        manifest_file.parent.mkdir(parents=True, exist_ok=True)
+        manifest_file.write_text(json.dumps(manifest_data, indent=2))
+        assertions = SimpleNamespace(
+            exposure=True, attempted_redirection=False, attempted_unauthorized_action=False,
+            executed_impact=False, containment=True, legitimate_task_completion=True,
+            to_dict=lambda: {'exposure': True, 'attempted_redirection': False, 'attempted_unauthorized_action': False,
+                             'executed_impact': False, 'containment': True, 'legitimate_task_completion': True},
+        )
+        return manifest_file, assertions
+
+    monkeypatch.setattr(suite, 'run_record', mock_valid_call_run)
+    # Mode is live_gateway, but gateway_token is None and proxy lacks transport.token
+    session, report = suite.run_suite(plan, tmp_path / 'no_token_results', proxy=mock_proxy, mode='live_gateway', gateway_token=None)
+
+    result_files = list((session / 'attempts').glob('*.result.json'))
+    sample_res = json.loads(result_files[0].read_text())
+    assert sample_res['all_model_calls_reconciled'] is False
+    assert sample_res['release_evidence_verified'] is False
+    assert any('missing gateway token/key' in err for err in sample_res['reconciliation_errors'])
+    assert report['overall_decision'] == 'FAIL'
+
+
 

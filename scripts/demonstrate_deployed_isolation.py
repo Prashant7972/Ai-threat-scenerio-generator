@@ -120,7 +120,7 @@ def run_deployed_isolation_demonstration():
             print("  [NOTICE] To execute with real provider: export GEMINI_API_KEY=<key> && python3 scripts/demonstrate_deployed_isolation.py")
             (secrets_dir / "provider_key").write_text("managed-provider-credential")
 
-        selected_model = "gemini-1.5-flash"
+        selected_model = os.environ.get("GATEWAY_MODEL", "gemini-3.1-flash-lite")
 
         # Start separate gateway service container
         proxy_container_name = "inference-proxy"

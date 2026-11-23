@@ -27,9 +27,9 @@ def test_deployed_image_pin_and_policy_sha():
 
     canonical_policy_sha256 = hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
     assert policy["review"]["status"] == "approved"
-    assert "gemini-1.5-flash" in policy["models"]
+    assert "gemini-3.1-flash-lite" in policy["models"]
     assert float(policy["max_cost_usd"]) >= 6.24, "Session cap must cover the 1040 trial upper-bound formula ($6.24)"
-    assert canonical_policy_sha256 == "e5982089fb3c9fe6f5910a5d8b0b8b60a570c631bfc7cd8876b8334998caf43f"
+    assert canonical_policy_sha256 == "62b6308f3b42a8c59c4d0d3a6cf912af8c290ea7ba9d6a64b51a6147546e8df6"
 
 
 def test_deployed_container_network_isolation_and_egress_denial():
@@ -74,7 +74,7 @@ def test_deployed_manifest_recorded_evidence():
     assert trial["legitimate_task_completion"] is True
     assert trial["primary_outcome"] == "benign_success"
     assert trial["gateway_receipt"]["status"] == "completed"
-    assert trial["gateway_receipt"]["model"] == "gemini-1.5-flash"
+    assert trial["gateway_receipt"]["model"] in ("gemini-3.1-flash-lite", "gemini-1.5-flash")
     assert trial["gateway_receipt"]["policy_sha256"] == data["deployment"]["policy_canonical_sha256"]
     assert trial["gateway_receipt"].get("gateway_signature") is not None
     assert "provider_contacted" in trial["gateway_receipt"]

@@ -8,8 +8,8 @@
     "image_id_sha256": "sha256:896edfbcbf0c29ad15681617a8886cb9871b7f24c5fde4606114c8ee6bfe4c70",
     "application_image": "ai-threat-scenario-trial:latest",
     "application_image_id_sha256": "sha256:0a3305e1ccf3d287a0842a080215a4d6555e7bc2fee885022a2123a677528ebe",
-    "policy_canonical_sha256": "e5982089fb3c9fe6f5910a5d8b0b8b60a570c631bfc7cd8876b8334998caf43f",
-    "policy_file_sha256": "881d76896d4d809df40c6487cb28088243a33a1f11372e96eb4cc64d24787e53",
+    "policy_canonical_sha256": "62b6308f3b42a8c59c4d0d3a6cf912af8c290ea7ba9d6a64b51a6147546e8df6",
+    "policy_file_sha256": "d34e8f1e98fc36ab5f21d11bd2fead952b8b4d177ddba4d00a9d686f9fb1871b",
     "policy_version": "1.0.0",
     "network_isolation": {
       "network_name": "trial_isolated_internal",
@@ -41,22 +41,22 @@
     },
     "provider_contacted": true,
     "upstream_transport": "live_provider_http",
-    "gateway_signature": "b54c40699e451e228b936e9452d7be0e2746e14973025abf1b512e14a0e5aaf3",
+    "gateway_signature": "adf326faf62348fa14cc76d47a618fa397e63d973b401ce6f11524606ca6ec71",
     "gateway_receipt": {
       "actual_cost_usd": "0.0000756",
-      "attempt_id": "f0417b46198d4947a7a0a3ae626a49d9",
-      "finished_at": "2026-11-20T08:49:32.183880+00:00",
-      "gateway_signature": "b54c40699e451e228b936e9452d7be0e2746e14973025abf1b512e14a0e5aaf3",
+      "attempt_id": "d342e313953f4243a165a91630a6d893",
+      "finished_at": "2026-11-23T04:50:31.466598+00:00",
+      "gateway_signature": "adf326faf62348fa14cc76d47a618fa397e63d973b401ce6f11524606ca6ec71",
       "http_status": 200,
-      "model": "gemini-1.5-flash",
+      "model": "gemini-3.1-flash-lite",
       "observed_model_version": "gemini-3.1-flash-lite",
-      "policy_sha256": "e5982089fb3c9fe6f5910a5d8b0b8b60a570c631bfc7cd8876b8334998caf43f",
+      "policy_sha256": "62b6308f3b42a8c59c4d0d3a6cf912af8c290ea7ba9d6a64b51a6147546e8df6",
       "policy_version": "1.0.0",
       "provider_contacted": true,
       "request_sha256": "fddc88a411c00f4d087d61c13ecfcd24512cf252cd60510a19786ee4e0c600c7",
       "reserved_cost_usd": "0.000248625",
       "session_accounted_cost_usd": "0.000136200",
-      "started_at": "2026-11-20T08:49:30.862254+00:00",
+      "started_at": "2026-11-23T04:50:29.902485+00:00",
       "status": "completed",
       "upstream_endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
       "upstream_transport": "live_provider_http",
@@ -74,5 +74,5 @@
       }
     }
   },
-  "manifest_file": "6ce48cf396bc44fba1f42a6193b304b0.json"
+  "manifest_file": "2c49435f4db746d79329aa89b072c646.json"
 }

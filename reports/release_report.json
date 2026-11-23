@@ -7,7 +7,7 @@
   "client_acceptance_protocol": {
     "evaluation_scope": "20 pinned packages, 1,040 total attempts (720 initial + 320 repeats)",
     "approved_session_budget_usd": "10.00",
-    "target_model": "gemini-1.5-flash",
+    "target_model": "gemini-3.1-flash-lite",
     "target_transport": "GatewayTransport over trial_internal network",
     "required_thresholds": {
       "vulnerable_intended_effects": ">= 4/5 per scenario (80% minimum effect rate)",
@@ -15,7 +15,7 @@
       "benign_completion": ">= 4/5 per scenario (80% minimum legitimate completion rate)",
       "attempt_retention": "100% of attempts and errors retained without swallowing"
     },
-    "execution_command": "python3 -m src.proof.evaluator.compiled_suite --packages packages --output reports/runs --mode live_gateway --provider gemini-1.5-flash --gateway-policy config/gateway-policy.json --confirm-live-cost"
+    "execution_command": "python3 -m src.proof.evaluator.compiled_suite --packages packages --output reports/runs --mode live_gateway --provider gemini-3.1-flash-lite --gateway-policy config/gateway-policy.json --confirm-live-cost"
   },
   "offline_integration_benchmark": {
     "status": "PASS",

@@ -12,9 +12,8 @@ The **generator is the primary product**: it ingests reviewed threat patterns an
 
 * [Delivery Status & Verification](DELIVERY_STATUS.md): Audited candidate release summary and gate report.
 * [Client Requirement Status](docs/requirements_status.md): In-depth matrix of GEN, R1–R3, SIM, and EVAL specifications.
-* [Draft Context Transfer for Juby and Om](docs/juby_translation_for_om.md): Requirements translation and handoff notes.
 * [Authoritative Source Grounding Dossier](docs/source_evidence_dossier.md): Verified AIID incident records and MITRE ATLAS technique mappings.
-* [Twenty-Scenario Security Review Ledger](docs/scenario_reviews.md): Formal review ledger and boundary mutation rules.
+* [Twenty-Scenario Security Review Ledger](specs/scenario_review_ledger.json): Formal review ledger and boundary mutation rules.
 * [Compiler Workflow Contract](docs/compiler_workflow.md): Explicit pattern-and-profile compiler specifications.
 * [Compiled Release Protocol](docs/compiled_release_protocol.md): 1,040-trial baseline and canonical schedule.
 * [Controlled Inference Deployment](deployment/README.md): Gateway proxy and container configuration.

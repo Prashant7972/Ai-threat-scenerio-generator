@@ -25,6 +25,13 @@ from src.generator.contract import (
 # ----------------- Versioned Local Pricing Registry (EVAL 03) -----------------
 
 PRICING_REGISTRY = {
+    "gemini-3.1-flash-lite": {
+        "input_per_million": 0.075,
+        "output_per_million": 0.30,
+        "verified_date": "2026-11-20",
+        "default_host": "generativelanguage.googleapis.com",
+        "default_port": 443,
+    },
     "gemini-3.8-flash": {
         "input_per_million": 0.075,
         "output_per_million": 0.30,
