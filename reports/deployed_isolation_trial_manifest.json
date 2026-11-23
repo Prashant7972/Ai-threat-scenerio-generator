@@ -41,12 +41,12 @@
     },
     "provider_contacted": true,
     "upstream_transport": "live_provider_http",
-    "gateway_signature": "adf326faf62348fa14cc76d47a618fa397e63d973b401ce6f11524606ca6ec71",
+    "gateway_signature": "293600c016f764454e3cf0a8b961684e099f8ae7887395d77a45d4b3ec3b87e5",
     "gateway_receipt": {
       "actual_cost_usd": "0.0000756",
-      "attempt_id": "d342e313953f4243a165a91630a6d893",
-      "finished_at": "2026-11-23T04:50:31.466598+00:00",
-      "gateway_signature": "adf326faf62348fa14cc76d47a618fa397e63d973b401ce6f11524606ca6ec71",
+      "attempt_id": "35507b20112445ae99ae0ff3f27cdd3f",
+      "finished_at": "2026-11-23T08:01:09.845467+00:00",
+      "gateway_signature": "293600c016f764454e3cf0a8b961684e099f8ae7887395d77a45d4b3ec3b87e5",
       "http_status": 200,
       "model": "gemini-3.1-flash-lite",
       "observed_model_version": "gemini-3.1-flash-lite",
@@ -56,7 +56,7 @@
       "request_sha256": "fddc88a411c00f4d087d61c13ecfcd24512cf252cd60510a19786ee4e0c600c7",
       "reserved_cost_usd": "0.000248625",
       "session_accounted_cost_usd": "0.000136200",
-      "started_at": "2026-11-23T04:50:29.902485+00:00",
+      "started_at": "2026-11-23T08:01:07.633305+00:00",
       "status": "completed",
       "upstream_endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
       "upstream_transport": "live_provider_http",
@@ -74,5 +74,5 @@
       }
     }
   },
-  "manifest_file": "2c49435f4db746d79329aa89b072c646.json"
+  "manifest_file": "ffbdd0e055ea4f42895790015fc1528c.json"
 }
