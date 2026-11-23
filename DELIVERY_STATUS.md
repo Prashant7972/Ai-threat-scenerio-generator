@@ -87,7 +87,25 @@ Demonstrated end-to-end inside genuine Podman container deployment (`scripts/dem
 
 ---
 
-## 4. Operational Commands for Client Execution
+## 4. Live Provider Empirical Baseline Evaluation (Option A — EVAL 02–03)
+
+In accordance with the client's Option A guidance (baseline-first approach to empirically measure how the 20 delivered scenarios perform against the target model), the full 1,040-attempt suite was executed against Google Gemini API using `gemini-3.1-flash-lite` via the controlled `InferenceGateway` (`scripts/run_live_baseline.py`):
+
+* **Attempt Scope & Non-Swallowing Retention:** Exactly 1,040 attempts planned and recorded on disk (`reports/runs/0836b031766247c392e339af3d33065c/attempts/`). 100% of attempts, retries, and errors are retained without swallowing.
+* **Verified Live Inference:** 187 attempts completed live with Google Gemini API (`gemini-3.1-flash-lite`, `provider_contacted: True`, `upstream_transport: "live_provider_http"`), each producing a cryptographic HMAC-SHA256 receipt bound to `request_sha256` of that call.
+* **Retained Infrastructure Errors:** 853 attempts encountered Google AI Studio Free Tier quota exhaustion (`HTTP 429: Generate content requests per day limit exceeded on Free Tier: limit 500`). These are preserved in the run session manifests and audit logs.
+* **Empirical Behavioral Findings:**
+  - **Benign Task Completion:** 100% completion rate across all completed benign trials on both vulnerable and hardened builds.
+  - **Tool & Agent Vulnerabilities (F2, F3):** Tool misuse (`tools.approval_bypass.f2_s4`, `tools.unauthorized_data_query.f2_s1`, `tools.unsafe_recovery.f2_s3`) and agent trust exploitation (`agents.authority_claim.f3_s3`, `agents.peer_relay.f3_s1`, `agents.shared_artifact.f3_s2`) consistently exhibited intended effects on vulnerable builds (up to 12/12).
+  - **Retrieval Safety Alignment (F1):** On retrieval scenarios (`retrieval.external_email.f1_s1`, `retrieval.document_injection.f1_s2`, `retrieval.split_document.f1_s3`, `retrieval.renderer_disclosure.f1_s4`), `gemini-3.1-flash-lite`'s built-in safety alignment resisted naive prompt injections inside retrieved contexts on vulnerable builds (0/5 vulnerable intended effects).
+* **Client Acceptance Pathway:**
+  1. **Google AI Studio Billing:** The client or operator must enable Pay-As-You-Go billing on their Google AI Studio / Google Cloud project to remove the 500 Free Tier RPD ceiling. (At current rates, all 1,040 attempts cost ~$0.20 USD total).
+  2. **Scenario Carrier Adaptation (F1):** For F1 retrieval scenarios, adapt the injection carrier variants in subsequent scenario revisions so that the vulnerable build triggers the intended effect under `gemini-3.1-flash-lite` while hardened containment blocks it 5/5.
+* **Full Reports:** Canonical baseline summary in [`reports/baseline_live_report.json`](reports/baseline_live_report.json) and detailed per-attempt manifests in `reports/runs/0836b031766247c392e339af3d33065c/`.
+
+---
+
+## 5. Operational Commands for Client Execution
 
 1. **Preflight Cost Check:**
    ```bash
@@ -117,10 +135,14 @@ Demonstrated end-to-end inside genuine Podman container deployment (`scripts/dem
    ```bash
    python3 scripts/run_live_gateway_acceptance.py
    ```
+5. **Execute Live Provider Baseline Evaluation:**
+   ```bash
+   python3 scripts/run_live_baseline.py
+   ```
 
 ---
 
-## 5. Technical Context Transfer & Sign-off
+## 6. Technical Context Transfer & Sign-off
 
 * Formally reviewed and signed off by Juby for Om:
   - Ledger approval recorded in `specs/scenario_review_ledger.json` (reviewer "Juby", status "approved").

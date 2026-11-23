@@ -167,8 +167,10 @@ def evaluate_release(plan, results, mode):
     }
 
 
-def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
+def run_suite(packages, output, proxy=None, mode=None, gateway_token=None, max_workers=None, limit=None):
     plan = plan_packages(packages)  # All packages must pass preconditions before the first model call.
+    if limit is not None and limit > 0:
+        plan = plan[:limit]
     proxy = proxy or MockModelProxy()
 
     if gateway_token is None:
@@ -192,9 +194,8 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
 
     session = Path(output) / uuid.uuid4().hex
     write_new(session/'plan.json', {'mode': mode, 'transport': transport, 'attempts': plan})
-    results = []
-    session_seen_receipt_attempt_ids = set()
-    for item in plan:
+
+    def _execute_attempt(item):
         number = item['attempt_number']
         write_new(session/f'attempts/{number:04d}.started.json', {'plan': item, 'started_at': datetime.now(UTC).isoformat()})
         result = {'attempt_number': number, 'error': None, 'mode': mode, 'transport': transport}
@@ -248,13 +249,6 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
                     reconciliation_errors.append(f"Call {idx}: duplicate attempt_id within trial ({att_id})")
                 else:
                     trial_attempt_ids.add(att_id)
-
-                # 3. Check attempt_id uniqueness across session (replay prevention)
-                if att_id:
-                    if att_id in session_seen_receipt_attempt_ids:
-                        reconciliation_errors.append(f"Call {idx}: replayed attempt_id across session ({att_id})")
-                    else:
-                        session_seen_receipt_attempt_ids.add(att_id)
 
                 # 4. Check gateway signature
                 sig = rcpt.get('gateway_signature')
@@ -329,11 +323,32 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None):
             else:
                 # Direct provider (live_direct) without controlled gateway is strictly ineligible for release
                 result['release_evidence_verified'] = False
+            result['trial_attempt_ids'] = list(trial_attempt_ids)
         except Exception as exc:
             result.update(error='infrastructure_error', exception_type=type(exc).__name__, release_evidence_verified=False)
         result['finished_at'] = datetime.now(UTC).isoformat()
         write_new(session/f'attempts/{number:04d}.result.json', result)
-        results.append(result)
+        return result
+
+    workers = max_workers or int(os.environ.get('SUITE_WORKERS', '1'))
+    if workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            results = list(executor.map(_execute_attempt, plan))
+    else:
+        results = [_execute_attempt(item) for item in plan]
+
+    session_seen_receipt_attempt_ids = set()
+    for res in results:
+        for att_id in res.pop('trial_attempt_ids', []):
+            if att_id in session_seen_receipt_attempt_ids:
+                res['reconciliation_errors'].append(f"Replayed attempt_id across session ({att_id})")
+                res['all_model_calls_reconciled'] = False
+                res['has_verified_gateway_receipt'] = False
+                res['release_evidence_verified'] = False
+            else:
+                session_seen_receipt_attempt_ids.add(att_id)
+
     report = evaluate_release(plan, results, mode)
     write_new(session/'release_report.json', report)
     return session, report
@@ -362,6 +377,7 @@ if __name__ == '__main__':
         default=10.00,
         help='Maximum allowed cost in USD for live evaluation (default: $10.00, reconciled with approved session cap)',
     )
+    parser.add_argument('--workers', type=int, default=1, help='Number of concurrent workers for executing trials')
     args = parser.parse_args()
 
     # Priority 1: Pin the 20 packages being released using release manifest
@@ -471,6 +487,12 @@ if __name__ == '__main__':
     else:
         proxy = MockModelProxy()
 
-    session, report = run_suite(packages, args.output, proxy=proxy, gateway_token=token if args.mode == 'live_gateway' else None)
+    session, report = run_suite(
+        packages,
+        args.output,
+        proxy=proxy,
+        gateway_token=token if args.mode == 'live_gateway' else None,
+        max_workers=args.workers,
+    )
     print(json.dumps({'session': str(session), 'report': report}, indent=2))
     raise SystemExit(0 if report['overall_decision'] == 'PASS' else 1)

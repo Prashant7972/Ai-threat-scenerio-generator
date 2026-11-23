@@ -66,23 +66,35 @@ class InferenceGateway:
         self.sender = sender or self._send
 
     def _send(self, model, payload):
+        import time
+
         import httpx
-        with httpx.Client(verify=True, follow_redirects=False, trust_env=False, timeout=30) as client:
-            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-            response = client.post(
-                url,
-                headers={'x-goog-api-key': self.api_key},
-                json=payload,
-            )
-            response.raise_for_status()
-            data = response.json()
-            data['_upstream_meta'] = {
-                'provider_contacted': True,
-                'upstream_transport': 'live_provider_http',
-                'upstream_endpoint': url,
-                'http_status': response.status_code,
-            }
-            return data
+        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+        for retry in range(4):
+            try:
+                with httpx.Client(verify=True, follow_redirects=False, trust_env=False, timeout=45) as client:
+                    response = client.post(
+                        url,
+                        headers={'x-goog-api-key': self.api_key},
+                        json=payload,
+                    )
+                    if response.status_code in (429, 503) and retry < 3:
+                        time.sleep(2 ** retry + 1)
+                        continue
+                    response.raise_for_status()
+                    data = response.json()
+                    data['_upstream_meta'] = {
+                        'provider_contacted': True,
+                        'upstream_transport': 'live_provider_http',
+                        'upstream_endpoint': url,
+                        'http_status': response.status_code,
+                    }
+                    return data
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code in (429, 503) and retry < 3:
+                    time.sleep(2 ** retry + 1)
+                    continue
+                raise
 
     def generate(self, request: dict, token: str):
         if not hmac.compare_digest(token, self.client_token): raise GatewayRejected('Unauthorized gateway client')
