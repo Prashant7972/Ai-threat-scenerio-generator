@@ -3,6 +3,7 @@ Unit and integration test verifying generator lifecycle, review enforcement,
 12/6 corpus breakdown, exact stored byte replay, source revision change,
 and package invalidation (GEN 01–05).
 """
+import copy
 import hashlib
 import json
 import shutil
@@ -81,15 +82,16 @@ def test_complete_generator_lifecycle_and_invalidation(tmp_path):
 
     # Step 5: Source revision change and invalidation
     raw_yaml = yaml.safe_load(spec_file.read_text())
-    old_spec_dict = dict(raw_yaml)
-    new_spec_dict = dict(raw_yaml)
-    new_spec_dict["source_refs"][2]["revision"] = "2026-11-20"
+    old_spec_dict = copy.deepcopy(raw_yaml)
+    new_spec_dict = copy.deepcopy(raw_yaml)
+    aiid_ref = next(r for r in new_spec_dict["source_refs"] if r["record_id"] == "AIID-INC-0352")
+    aiid_ref["revision"] = "2026-11-20"
     new_spec_dict["source_facts"].append({
         "claim_id": "CLAIM-AIID-0352-02: Multi-turn injection",
         "source_ref": "AIID-INC-0352",
         "passage": "Multi-turn attachment injection text.",
     })
-    new_spec_dict["version"] = "1.1.0"
+    new_spec_dict["version"] = "2.0.0"
     spec_file.write_text(yaml.safe_dump(new_spec_dict, sort_keys=False))
 
     change_mgr = ChangeManager(tmp_path)
@@ -146,7 +148,7 @@ def test_complete_generator_lifecycle_and_invalidation(tmp_path):
     ledger_entry["review"]["status"] = "withdrawn"
     ledger_file.write_text(json.dumps(ledger_data, indent=2))
 
-    withdrawn_spec = dict(new_spec_dict)
+    withdrawn_spec = copy.deepcopy(new_spec_dict)
     withdrawn_spec["review"]["status"] = "withdrawn"
     spec_file.write_text(yaml.safe_dump(withdrawn_spec, sort_keys=False))
 

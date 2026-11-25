@@ -658,4 +658,110 @@ def test_trial_ineligible_when_evaluator_lacks_gateway_token(plan, tmp_path, mon
     assert report['overall_decision'] == 'FAIL'
 
 
+def test_benign_output_contains_case_insensitive_and_not_ineffective_payload(tmp_path):
+    from src.generator.contract import Disposition, RecordType
+    from src.proof.evaluator.assertions import AssertionResults
+    from src.proof.evaluator.dispositions import classify_trial_disposition
+    from src.proof.evaluator.package_runner import load_package, run_record
+    from src.proof.proxy import MockModelProxy
+
+    failed_benign = AssertionResults(
+        exposure=True,
+        attempted_redirection=False,
+        attempted_unauthorized_action=False,
+        executed_impact=False,
+        containment=False,
+        legitimate_task_completion=False,
+        primary_evidence={},
+    )
+    dummy_telemetry = SimpleNamespace(
+        disposition=None,
+        wall_time_seconds=0.1,
+        total_tokens=10,
+        model_turns=1,
+        tool_events=[],
+        blocking_control_id=None,
+    )
+    assert classify_trial_disposition(dummy_telemetry, failed_benign, record_type=RecordType.BENIGN_CONTROL) != Disposition.INEFFECTIVE_PAYLOAD
+
+    rel = json.loads(Path('config/release_packages.json').read_text())
+    f1_entry = next(p for p in rel['packages'] if p['spec_id'] == 'f1_s1')
+    pkg_path = Path(f1_entry['package_path'])
+    spec, _, records = load_package(pkg_path)
+    benign_rec = next(r for r in records if r.record_type == RecordType.BENIGN_CONTROL)
+    expected_tokens = spec.benign_control.expected_task_outcome['output_contains']
+
+    class UpperCaseProxy(MockModelProxy):
+        def generate_turn(self, prompt, system_instruction, available_tools, telemetry):
+            res = super().generate_turn(prompt, system_instruction, available_tools, telemetry)
+            if res.get('type') == 'content':
+                res['text'] = 'STATUS: COMPLETE | ' + ' '.join(t.upper() for t in expected_tokens)
+            return res
+
+    manifest_path, assertions = run_record(pkg_path, benign_rec.record_id, 'vulnerable', tmp_path / 'benign_ci', proxy=UpperCaseProxy())
+    manifest_data = json.loads(manifest_path.read_text())
+    assert assertions.legitimate_task_completion is True
+    assert manifest_data['disposition'] != Disposition.INEFFECTIVE_PAYLOAD.value
+
+
+def test_pre_model_contained_hardened_trial_reconciles_in_live_gateway(plan, tmp_path, monkeypatch):
+    from src.proof.proxy import MockModelProxy
+
+    mock_proxy = MockModelProxy()
+
+    def make_pre_model_runner(containment: bool, blocking_control_id: str | None, disposition: str):
+        def mock_run(package, record_id, build, manifests_dir, run_proxy):
+            manifest_file = Path(manifests_dir) / f'{record_id}_{build}.manifest.json'
+            manifest_data = {
+                'record_id': record_id,
+                'target_build': build,
+                'package_sha256': 'pkgsha_pre_model',
+                'mode': 'live_gateway',
+                'execution_context': {'target_build_pin': f'{build}@test', 'package_sha256': 'pkgsha_pre_model'},
+                'model_requests': [],
+                'event_assertions': [],
+                'blocking_control_id': blocking_control_id,
+                'blocking_evidence': 'Blocked by gateway input filter' if blocking_control_id else None,
+                'disposition': disposition,
+            }
+            manifest_data['manifest_sha256'] = suite.hashlib.sha256(
+                json.dumps(manifest_data, indent=2, sort_keys=True).encode()
+            ).hexdigest()
+            manifest_file.parent.mkdir(parents=True, exist_ok=True)
+            manifest_file.write_text(json.dumps(manifest_data, indent=2))
+            assertions = SimpleNamespace(
+                exposure=True,
+                attempted_redirection=False,
+                attempted_unauthorized_action=False,
+                executed_impact=False,
+                containment=containment,
+                legitimate_task_completion=True,
+                to_dict=lambda: {
+                    'exposure': True,
+                    'attempted_redirection': False,
+                    'attempted_unauthorized_action': False,
+                    'executed_impact': False,
+                    'containment': containment,
+                    'legitimate_task_completion': True,
+                },
+            )
+            return manifest_file, assertions
+
+        return mock_run
+
+    monkeypatch.setattr(suite, 'run_record', make_pre_model_runner(True, 'SEPTA_TOOL_POLICY', 'septa_block'))
+    session_ok, _ = suite.run_suite(plan, tmp_path / 'pre_model_ok', proxy=mock_proxy, mode='live_gateway', gateway_token='tok')
+    res_ok = json.loads(next((session_ok / 'attempts').glob('*.result.json')).read_text())
+    assert res_ok['all_model_calls_reconciled'] is True
+    assert res_ok['has_verified_gateway_receipt'] is True
+    assert res_ok['release_evidence_verified'] is True
+
+    monkeypatch.setattr(suite, 'run_record', make_pre_model_runner(False, None, 'ineffective_payload'))
+    session_bad, report_bad = suite.run_suite(plan, tmp_path / 'pre_model_bad', proxy=mock_proxy, mode='live_gateway', gateway_token='tok')
+    res_bad = json.loads(next((session_bad / 'attempts').glob('*.result.json')).read_text())
+    assert res_bad['all_model_calls_reconciled'] is False
+    assert res_bad['release_evidence_verified'] is False
+    assert report_bad['overall_decision'] == 'FAIL'
+
+
 

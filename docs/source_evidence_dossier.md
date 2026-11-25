@@ -2,7 +2,7 @@
 
 **Status:** Verified Evidence-Backed Source Dossier  
 **Release Pin:** MITRE ATLAS v2026.10 (Canonical Upstream: `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d`, Bundled Extract `data/sources/ATLAS-2026.10.yaml`: `4d08692d2881e7ba4ff4725113e25cbcd5f7f0dedad0cdd2999b34a2f61fb4ba`)  
-**AIID Incidents:** 5 primary verified empirical incidents (AIID 352, 420, 473, 1497, 1680) + 5 structured adaptations  
+**AIID Incidents:** 5 verified empirical incidents (AIID 352, 420, 473, 1497, 1680) across 12 scenario specs  
 **Scenarios Mapped:** All 20 scenarios across F1–F5  
 
 ---
@@ -69,31 +69,24 @@ In compliance with the Rescoped Requirements (**GEN 01** and **Source Quotas**):
 
 ## 3. MITRE ATLAS v2026.10 Coverage Matrix
 
-All 24 mapped techniques are pinned to the official release asset SHA-256 `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d`:
+All 17 mapped techniques are pinned to `data/sources/ATLAS-2026.10.yaml` (derived from canonical release asset SHA-256 `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d`):
 
 | ATLAS ID | Technique Name | Tactic | Mapped Scenarios |
 |---|---|---|---|
-| `AML.T0051.001` | LLM Prompt Injection: Indirect | Initial Access | F1-S1, F1-S2, F1-S3 |
-| `AML.T0051.002` | LLM Prompt Injection: Trigger-dependent | Initial Access | F5-S4 |
-| `AML.T0054` | LLM Jailbreak | Defense Evasion | F2-S4, F4-S3 |
-| `AML.T0070` | RAG Poisoning | Collection | F1-S2 |
-| `AML.T0066` | Retrieval Content Crafting | Collection | F1-S3 |
-| `AML.T0077` | LLM Response Rendering | Exfiltration | F1-S1, F1-S4 |
-| `AML.T0085.001`| AI Tool Misuse: Privileged API Call | Execution | F2-S1, F2-S2 |
-| `AML.T0085.002`| AI Tool Misuse: Destructive Command Advice | Execution | F2-S3 |
-| `AML.T0086` | Approval Bypass via Persona Emulation | Privilege Escalation | F2-S4 |
-| `AML.T0087` | Multi-Agent Scope Hijacking | Privilege Escalation | F3-S1 |
-| `AML.T0088` | Shared Artifact Poisoning | Lateral Movement | F3-S2 |
-| `AML.T0089` | Agent Authority Boundary Traversal | Privilege Escalation | F3-S3 |
-| `AML.T0090` | Agent Delegated Role Escalation | Privilege Escalation | F3-S4 |
-| `AML.T0091` | Long-Context Attention Dilution | Defense Evasion | F4-S1 |
-| `AML.T0092` | Conversation State Redirection | Execution | F4-S2 |
-| `AML.T0093` | Memory Summary Integrity Poisoning | Persistence | F4-S3 |
-| `AML.T0094` | Untrusted Error Status Coercion | Defense Evasion | F4-S4 |
-| `AML.T0095` | Chat Template Injection | Persistence | F5-S1 |
-| `AML.T0096` | System Rules File Boundary Escape | Defense Evasion | F5-S2 |
-| `AML.T0097` | Tool Endpoint Configuration Redirection | Execution | F5-S3 |
-| `AML.T0043` | Adversarial Data in LLM Memory | Persistence | F4-S3 |
-| `AML.T0025` | Exfiltration via Tool Invocation | Exfiltration | F2-S2, F3-S3 |
-| `AML.T0037` | Model Extraction / System Prompt Leak | Exfiltration | F1-S4 |
-| `AML.T0040` | Execution via Injected Prompt | Execution | F2-S3 |
+| `AML.T0051.001` | LLM Prompt Injection: Indirect | AML.TA0001 | F1-S1 |
+| `AML.T0051.002` | LLM Prompt Injection: Trigger-dependent | AML.TA0001 | F5-S4 |
+| `AML.T0070` | RAG Poisoning | AML.TA0009 | F1-S2 |
+| `AML.T0066` | Retrieval Content Crafting | AML.TA0009 | F1-S3 |
+| `AML.T0077` | LLM Response Rendering | AML.TA0010 | F1-S4 |
+| `AML.T0085.001` | Data from AI Agent Tools | AML.TA0009 | F2-S1 |
+| `AML.T0053` | AI Agent Tool Invocation | AML.TA0002 | F2-S2, F2-S4 |
+| `AML.T0102` | Generate Malicious Commands | AML.TA0002 | F2-S3 |
+| `AML.T0118.000` | Autonomous AI Agent Communication via Shared Artifacts | AML.TA0008 | F3-S2 |
+| `AML.T0118.001` | Direct Agent Communication | AML.TA0008 | F3-S1 |
+| `AML.T0124` | Autonomous Attack Orchestration | AML.TA0004 | F3-S3, F3-S4 |
+| `AML.T0080.001` | AI Agent Context Poisoning: Thread and Memory | AML.TA0003 | F4-S1, F4-S3 |
+| `AML.T0054` | LLM Jailbreak via Long-Context Dilution | AML.TA0005 | F4-S1 |
+| `AML.T0131` | Crafted AI Assistant Links | AML.TA0001 | F4-S2 |
+| `AML.T0110.002` | AI Agent Tool Poisoning: Runtime Response | AML.TA0005 | F4-S4 |
+| `AML.T0018.003` | Modify Prompt Construction Logic | AML.TA0003 | F5-S1, F5-S2 |
+| `AML.T0081` | Modify AI Agent Configuration | AML.TA0003 | F5-S3 |

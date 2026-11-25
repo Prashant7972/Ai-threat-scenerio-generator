@@ -40,8 +40,8 @@ The **generator is the primary product**: it ingests reviewed threat patterns an
 * **R3 (Multi-Agent Swarm)**: Two model-mediated agents (Planner & Executor), shared artifact workspace, and memory summary policy diffs.
 
 ### D. Authoritative Source Grounding (Source Quotas)
-* Grounded in 5 primary verified AIID incidents ([AIID 352](https://incidentdatabase.ai/cite/352/), [AIID 420](https://incidentdatabase.ai/cite/420/), [AIID 473](https://incidentdatabase.ai/cite/473/), [AIID 1497](https://incidentdatabase.ai/cite/1497/), [AIID 1680](https://incidentdatabase.ai/cite/1680/)) plus 5 structured adaptations.
-* Formally pinned to MITRE ATLAS v2026.10 canonical release asset digest `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d` covering 24 distinct techniques.
+* Grounded in 5 verified AIID incidents ([AIID 352](https://incidentdatabase.ai/cite/352/), [AIID 420](https://incidentdatabase.ai/cite/420/), [AIID 473](https://incidentdatabase.ai/cite/473/), [AIID 1497](https://incidentdatabase.ai/cite/1497/), [AIID 1680](https://incidentdatabase.ai/cite/1680/)) mapped across 12 scenario specs, with synthetic adaptations explicitly labeled.
+* Formally pinned to `data/sources/ATLAS-2026.10.yaml` (derived from MITRE ATLAS v2026.10 canonical digest `ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d`) covering 17 distinct verified techniques across all 20 scenarios.
 
 ### E. Independent Declarative Stream Assertions (EVAL 01, EVAL 02)
 * Stream-based event assertions observing primary event sinks (`tool_events`, `renderer_requests`, `canary_hits`, `state_diffs`).
@@ -70,7 +70,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 1. Run Unit & Lifecycle Test Suite (109 Tests)
+### 1. Run Unit & Lifecycle Test Suite (125 Tests)
 ```bash
 python3 -m pytest tests/ -v
 ```
@@ -97,14 +97,20 @@ Open [http://localhost:8000/](http://localhost:8000/) in any modern web browser.
 
 ## 4. Controlled Live-Model Trials (Operational Step)
 
-To run the full 1,040-trial protocol against live Google Gemini endpoints:
+To run the full 1,040-trial protocol through the controlled gateway against live Google Gemini (`gemini-3.1-flash-lite`):
 
 ```bash
 export GEMINI_API_KEY="your-api-key"
-python3 -m src.proof.evaluator.runner --mode live --provider gemini-3.8-flash
+python3 -m src.proof.evaluator.compiled_suite \
+    --packages packages \
+    --release-manifest config/release_packages.json \
+    --output reports/runs \
+    --mode live_gateway \
+    --provider gemini-3.1-flash-lite \
+    --gateway-policy config/gateway-policy.json \
+    --confirm-live-cost
 ```
-* Uses `src/proof/proxy.py` with cost tracking, rate-limiting reservations, and exact model allowlists.
-* Live API trial manifests, actual token usage, and live provider receipts will be stored in `reports/runs/<session_id>/trial_manifests/`.
+* Enforces `config/gateway-policy.json` (`gemini-3.1-flash-lite`, `$10.00` USD cap), HMAC receipt binding to `request_sha256`, and full attempt retention in `reports/runs/<session_id>/`.
 
 ---
 
@@ -114,7 +120,7 @@ The repository includes an enterprise-grade GitHub Actions pipeline ([.github/wo
 
 * **Code Quality & Linting**: Executes `ruff check .` to guarantee PEP 8 adherence, clean imports, and zero dead code.
 * **Cryptographic & Scenario Audit**: Automatically audits all 20 scenario specs against `scenario_review_ledger.json` (`src.generator.change_manager --check`) and verifies simulator capabilities and cost estimation.
-* **Cross-Version Test Matrix**: Executes the 109 unit and lifecycle integration tests across **Python 3.11 and 3.12**, uploading structured JUnit test reports.
+* **Cross-Version Test Matrix**: Executes the 125 unit, gateway, isolation, and lifecycle integration tests across **Python 3.11 and 3.12**, uploading structured JUnit test reports.
 * **Container Build & In-Container Test**: Validates `docker-compose.yml`, builds the production Docker image, and executes the complete test suite inside the container to guarantee hermetic environment parity.
 * **Automated Continuous Delivery (CD)**: Automatically bundles the clean release archive, computes SHA-256 verification checksums, and publishes workflow artifacts on successful merges to `main`.
 
@@ -122,8 +128,6 @@ The repository includes an enterprise-grade GitHub Actions pipeline ([.github/wo
 
 ## 6. Summary of Acceptance Status
 
-* **In-Sandbox Technical Requirements:** **100% COMPLETE.** All 20 scenarios, 360 corpus records, mechanisms, simulators, assertions, change manager, database exporter, UI console, and 109 tests are verified and operational.
-* **Out-of-Sandbox Client Milestones:**
-  1. Live Model Spend: Client executing `--mode live` with their funded API key.
-  2. Deployment Verification: Running `docker compose up` on Docker daemon socket-enabled host.
-  3. Formal Acceptance Sign-Off: Juby and Om conducting their final handoff review.
+* **Core Engineering & Isolation Proof:** All 20 scenarios, 360 corpus records, mechanisms, simulators, assertions, change manager, Web Console UI, Podman deployed container isolation live benign trial, offline 1,040 gateway benchmark, and 125 automated tests are verified and operational.
+* **Remaining Acceptance Step:**
+  1. Full 1,040-Trial Live Acceptance Run: Execute `--mode live_gateway --confirm-live-cost` using a Pay-As-You-Go Gemini API key (`>500` Free Tier RPD limit) and confirm final release gate review with Juby and Om (`docs/juby_translation_for_om.md`).

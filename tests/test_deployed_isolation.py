@@ -29,7 +29,7 @@ def test_deployed_image_pin_and_policy_sha():
     assert policy["review"]["status"] == "approved"
     assert "gemini-3.1-flash-lite" in policy["models"]
     assert float(policy["max_cost_usd"]) >= 6.24, "Session cap must cover the 1040 trial upper-bound formula ($6.24)"
-    assert canonical_policy_sha256 == "62b6308f3b42a8c59c4d0d3a6cf912af8c290ea7ba9d6a64b51a6147546e8df6"
+    assert canonical_policy_sha256 == "cafd2ae88c366ece41629a785a66752fd72520c108d97fc44d3157879c45fe44"
 
 
 def test_deployed_container_network_isolation_and_egress_denial():

@@ -495,12 +495,7 @@ class LiveModelProxy(ModelAdapterInterface):
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
         self.provider_info = PRICING_REGISTRY[model_id]
         self.transport = SecureTransportClient(mode="live", provider=model_id)
-        if model_id in ("gemini-1.5-flash", "gemini-2.5-flash"):
-            self.api_model_id = "gemini-3.8-flash"
-        elif model_id in ("gemini-1.5-pro", "gemini-2.5-pro"):
-            self.api_model_id = "gemini-pro-latest"
-        else:
-            self.api_model_id = model_id
+        self.api_model_id = model_id
 
     def estimate_cost(self, num_trials: int, avg_tokens: int = 1500) -> dict[str, Any]:
         info = self.provider_info

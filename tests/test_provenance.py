@@ -25,20 +25,26 @@ def test_atlas_and_aiid_sources():
 
     with open(aiid_file, encoding="utf-8") as f:
         incidents = json.load(f)
-    assert len(incidents) >= 10
+    assert len(incidents) >= 5
+    assert all(inc.get("verification_status") == "verified_incident" for inc in incidents)
 
 
 def test_source_evidence_dossier():
     """Verify that authoritative claim-to-scenario source evidence is present and valid."""
     dossier_path = WORKSPACE_ROOT / "data" / "sources" / "source_evidence_dossier.json"
+    atlas_file = WORKSPACE_ROOT / "data" / "sources" / "ATLAS-2026.10.yaml"
     assert dossier_path.exists()
 
     with open(dossier_path, encoding="utf-8") as f:
         dossier = json.load(f)
+    atlas_data = yaml.safe_load(atlas_file.read_text(encoding="utf-8"))
+    atlas_tech_ids = {t["id"] for t in atlas_data["techniques"]}
 
     assert dossier["atlas_release"]["version"] == "v2026.10"
-    assert len(dossier["verified_incidents"]) >= 10
-    assert len(dossier["atlas_technique_catalog"]) >= 24
+    assert len(dossier["verified_incidents"]) >= 5
+    assert len(dossier["atlas_technique_catalog"]) >= 17
+    for entry in dossier["atlas_technique_catalog"]:
+        assert entry["technique_id"] in atlas_tech_ids
 
     # Ensure all 5 primary verified incidents are documented
     incident_ids = {inc["incident_id"] for inc in dossier["verified_incidents"]}

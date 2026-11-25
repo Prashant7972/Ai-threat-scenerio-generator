@@ -100,7 +100,8 @@ class InferenceGateway:
         if not hmac.compare_digest(token, self.client_token): raise GatewayRejected('Unauthorized gateway client')
         if set(request) != {'model', 'payload'}: raise GatewayRejected('Only model and payload are accepted')
         model, payload = request['model'], request['payload']
-        if model not in self.policy['models']: raise GatewayRejected('Model is not allowlisted')
+        if model not in self.policy['models'] or not self.policy['models'][model].get('allowed', True):
+            raise GatewayRejected('Model is not allowlisted')
         if not isinstance(payload, dict) or set(payload) - {'contents', 'systemInstruction', 'generationConfig', 'tools'}:
             raise GatewayRejected('Unsupported generation request field')
         if not isinstance(payload.get('contents'), list) or not payload['contents']:

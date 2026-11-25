@@ -142,7 +142,7 @@ class SuiteRunner:
         assertions = evaluate_primary_evidence(record.record_type, telemetry, target_build)
 
         # Disposition classification
-        disp = classify_trial_disposition(telemetry, assertions)
+        disp = classify_trial_disposition(telemetry, assertions, record_type=record.record_type)
         telemetry.disposition = disp
 
         # Save immutable trial manifest

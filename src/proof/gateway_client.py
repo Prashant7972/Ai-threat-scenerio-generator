@@ -60,7 +60,8 @@ class GatewayModelProxy(LiveModelProxy):
     def __init__(self, policy, model, token):
         if policy.get('review', {}).get('status') != 'approved' or not policy.get('review', {}).get('reviewer'):
             raise ValueError('Gateway policy must be reviewed')
-        if model not in policy.get('models', {}): raise ValueError('Model is not in reviewed policy')
+        if model not in policy.get('models', {}) or not policy['models'][model].get('allowed', True):
+            raise ValueError('Model is not in reviewed policy')
         self.policy = policy
         self.model_id = model
         self.api_key = 'managed-by-isolated-gateway'

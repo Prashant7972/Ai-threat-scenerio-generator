@@ -186,6 +186,7 @@ def build_package(pattern: dict, profile: dict, root: Path, output: Path) -> Pat
             path = staging / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
+        staging.chmod(0o755)
         staging.rename(destination)
     finally:
         if staging.exists():

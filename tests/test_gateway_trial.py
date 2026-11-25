@@ -36,7 +36,7 @@ def test_controlled_gateway_benign_trial(tmp_path):
     policy_sha256 = hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
 
     client_token = "valid_token_" + "b" * 32
-    selected_model = "gemini-1.5-flash"
+    selected_model = "gemini-3.1-flash-lite"
 
     def mock_sender(model, payload):
         return {
@@ -120,7 +120,7 @@ def test_gateway_transport_rejects_altered_signature_and_mismatched_hash(tmp_pat
     policy_file = WORKSPACE_ROOT / "config" / "gateway-policy.json"
     policy = json.loads(policy_file.read_text())
     client_token = "valid_token_" + "f" * 32
-    selected_model = "gemini-1.5-flash"
+    selected_model = "gemini-3.1-flash-lite"
     proxy = GatewayModelProxy(policy, selected_model, client_token)
 
     import json as json_mod

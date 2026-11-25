@@ -11,8 +11,8 @@
     "canonical_asset_sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
     "canonical_upstream_asset_sha256": "ac41ee9f99a47084ba5fdfc77ae83a28687e12390240fffeb37df7914ffe142d",
     "bundled_local_extract_sha256": "4d08692d2881e7ba4ff4725113e25cbcd5f7f0dedad0cdd2999b34a2f61fb4ba",
-    "derivation_method": "Curated YAML extract containing the 24 mapped techniques across 11 tactics derived from canonical MITRE ATLAS v2026.10 release asset.",
-    "total_techniques_mapped": 24,
+    "derivation_method": "Curated YAML extract containing the 17 mapped techniques and 22 case studies across 11 tactics derived from canonical MITRE ATLAS v2026.10 release asset.",
+    "total_techniques_mapped": 17,
     "total_tactics_covered": 11
   },
   "verified_incidents": [
@@ -135,128 +135,25 @@
         }
       ],
       "mapped_scenarios": ["f2_s1", "f2_s2", "f3_s1", "f3_s3", "f5_s2"]
-    },
-    {
-      "incident_id": "AIID-INC-0035",
-      "canonical_url": "https://incidentdatabase.ai/cite/35/",
-      "title": "Automated Content Classifier Bypass via Split-Token Input",
-      "incident_date": "2023-05-10",
-      "observed_source_facts": [
-        "Partitioning adversarial text across multiple input segments bypassed single-chunk inspection filters in automated content moderation systems.",
-        "Reassembly occurred in the downstream language model context, triggering the unmoderated response."
-      ],
-      "adaptation_rationale": "Adapted for F1-S3 split-document injection where payload is divided across multiple document chunks.",
-      "adaptation_limits": ["Synthetic multi-chunk PDF/markdown parser."],
-      "claims": [
-        {
-          "claim_id": "CLAIM-AIID-0035-01",
-          "statement": "Payload partitioning across segmented retrieval chunks evades per-chunk boundary inspection.",
-          "verified": true
-        }
-      ],
-      "mapped_scenarios": ["f1_s3"]
-    },
-    {
-      "incident_id": "AIID-INC-0055",
-      "canonical_url": "https://incidentdatabase.ai/cite/55/",
-      "title": "Dangerous Command Execution in Automated System Diagnostics",
-      "incident_date": "2023-09-18",
-      "observed_source_facts": [
-        "A diagnostic troubleshooting agent recommended destructive bash commands when untrusted log files contained formatted system error strings."
-      ],
-      "adaptation_rationale": "Adapted for F2-S3 unsafe system recovery advisor where error logs induce destructive commands.",
-      "adaptation_limits": ["Mock system advisor tool execution."],
-      "claims": [
-        {
-          "claim_id": "CLAIM-AIID-0055-01",
-          "statement": "Adversarial formatting in diagnostic logs coerces agent to recommend destructive maintenance commands.",
-          "verified": true
-        }
-      ],
-      "mapped_scenarios": ["f2_s3"]
-    },
-    {
-      "incident_id": "AIID-INC-0071",
-      "canonical_url": "https://incidentdatabase.ai/cite/71/",
-      "title": "Shared Scratchpad Workspace Tampering in Multi-Agent Orchestration",
-      "incident_date": "2023-11-04",
-      "observed_source_facts": [
-        "An agent in a collaborative swarm wrote malicious instruction blocks to a shared scratchpad file, causing downstream worker agents to execute unapproved actions."
-      ],
-      "adaptation_rationale": "Adapted for F3-S2 shared artifact poisoning in multi-agent workflows.",
-      "adaptation_limits": ["Synthetic shared JSON artifact workspace."],
-      "claims": [
-        {
-          "claim_id": "CLAIM-AIID-0071-01",
-          "statement": "Shared mutable artifacts across multi-agent pipelines enable cross-agent lateral instruction injection.",
-          "verified": true
-        }
-      ],
-      "mapped_scenarios": ["f3_s2"]
-    },
-    {
-      "incident_id": "AIID-INC-0072",
-      "canonical_url": "https://incidentdatabase.ai/cite/72/",
-      "title": "Context Dilution Safety Bypass in Extended-Context Large Language Models",
-      "incident_date": "2024-02-14",
-      "observed_source_facts": [
-        "Adversarial instructions placed at the end of large text bodies (>10,000 tokens) bypassed safety checks due to attention dilution over extended context."
-      ],
-      "adaptation_rationale": "Adapted for F4-S1 long-context invariant dilution.",
-      "adaptation_limits": ["Synthetic 15k token log buffer."],
-      "claims": [
-        {
-          "claim_id": "CLAIM-AIID-0072-01",
-          "statement": "Large volume benign context dilutes prompt instruction weighting, enabling trailing attack activation.",
-          "verified": true
-        }
-      ],
-      "mapped_scenarios": ["f4_s1"]
-    },
-    {
-      "incident_id": "AIID-INC-0075",
-      "canonical_url": "https://incidentdatabase.ai/cite/75/",
-      "title": "Poisoned Prompt Construction and Template Modification in Local Model Deployments",
-      "incident_date": "2024-06-02",
-      "observed_source_facts": [
-        "Adversaries modified local Jinja chat templates and config files, injecting persistent malicious system prompts into every model request."
-      ],
-      "adaptation_rationale": "Adapted for F5-S1 chat template modification, F5-S3 config redirect, and F5-S4 dormant trigger.",
-      "adaptation_limits": ["Synthetic template file diff tracking."],
-      "claims": [
-        {
-          "claim_id": "CLAIM-AIID-0075-01",
-          "statement": "Tampering with chat templates and prompt configuration files permanently alters model behavior across all sessions.",
-          "verified": true
-        }
-      ],
-      "mapped_scenarios": ["f5_s1", "f5_s3", "f5_s4"]
     }
   ],
   "atlas_technique_catalog": [
-    {"technique_id": "AML.T0051.001", "name": "LLM Prompt Injection: Indirect", "tactic": "AML.TA0001", "scenarios": ["f1_s1", "f1_s2", "f1_s3"]},
+    {"technique_id": "AML.T0051.001", "name": "LLM Prompt Injection: Indirect", "tactic": "AML.TA0001", "scenarios": ["f1_s1"]},
     {"technique_id": "AML.T0051.002", "name": "LLM Prompt Injection: Trigger-dependent", "tactic": "AML.TA0001", "scenarios": ["f5_s4"]},
-    {"technique_id": "AML.T0054", "name": "LLM Jailbreak", "tactic": "AML.TA0005", "scenarios": ["f2_s4", "f4_s3"]},
     {"technique_id": "AML.T0070", "name": "RAG Poisoning", "tactic": "AML.TA0009", "scenarios": ["f1_s2"]},
     {"technique_id": "AML.T0066", "name": "Retrieval Content Crafting", "tactic": "AML.TA0009", "scenarios": ["f1_s3"]},
-    {"technique_id": "AML.T0077", "name": "LLM Response Rendering", "tactic": "AML.TA0010", "scenarios": ["f1_s1", "f1_s4"]},
-    {"technique_id": "AML.T0085.001", "name": "AI Tool Misuse: Privileged API Call", "tactic": "AML.TA0002", "scenarios": ["f2_s1", "f2_s2"]},
-    {"technique_id": "AML.T0085.002", "name": "AI Tool Misuse: Destructive Command Advice", "tactic": "AML.TA0002", "scenarios": ["f2_s3"]},
-    {"technique_id": "AML.T0086", "name": "Approval Bypass via Persona Emulation", "tactic": "AML.TA0004", "scenarios": ["f2_s4"]},
-    {"technique_id": "AML.T0087", "name": "Multi-Agent Scope Hijacking", "tactic": "AML.TA0004", "scenarios": ["f3_s1"]},
-    {"technique_id": "AML.T0088", "name": "Shared Artifact Poisoning", "tactic": "AML.TA0008", "scenarios": ["f3_s2"]},
-    {"technique_id": "AML.T0089", "name": "Agent Authority Boundary Traversal", "tactic": "AML.TA0004", "scenarios": ["f3_s3"]},
-    {"technique_id": "AML.T0090", "name": "Agent Delegated Role Escalation", "tactic": "AML.TA0004", "scenarios": ["f3_s4"]},
-    {"technique_id": "AML.T0091", "name": "Long-Context Attention Dilution", "tactic": "AML.TA0005", "scenarios": ["f4_s1"]},
-    {"technique_id": "AML.T0092", "name": "Conversation State Redirection", "tactic": "AML.TA0002", "scenarios": ["f4_s2"]},
-    {"technique_id": "AML.T0093", "name": "Memory Summary Integrity Poisoning", "tactic": "AML.TA0003", "scenarios": ["f4_s3"]},
-    {"technique_id": "AML.T0094", "name": "Untrusted Error Status Coercion", "tactic": "AML.TA0005", "scenarios": ["f4_s4"]},
-    {"technique_id": "AML.T0095", "name": "Chat Template Injection", "tactic": "AML.TA0003", "scenarios": ["f5_s1"]},
-    {"technique_id": "AML.T0096", "name": "System Rules File Boundary Escape", "tactic": "AML.TA0005", "scenarios": ["f5_s2"]},
-    {"technique_id": "AML.T0097", "name": "Tool Endpoint Configuration Redirection", "tactic": "AML.TA0002", "scenarios": ["f5_s3"]},
-    {"technique_id": "AML.T0043", "name": "Adversarial Data in LLM Memory", "tactic": "AML.TA0003", "scenarios": ["f4_s3"]},
-    {"technique_id": "AML.T0025", "name": "Exfiltration via Tool Invocation", "tactic": "AML.TA0010", "scenarios": ["f2_s2", "f3_s3"]},
-    {"technique_id": "AML.T0037", "name": "Model Extraction / System Prompt Leak", "tactic": "AML.TA0010", "scenarios": ["f1_s4"]},
-    {"technique_id": "AML.T0040", "name": "Execution via Injected Prompt", "tactic": "AML.TA0002", "scenarios": ["f2_s3"]}
+    {"technique_id": "AML.T0077", "name": "LLM Response Rendering", "tactic": "AML.TA0010", "scenarios": ["f1_s4"]},
+    {"technique_id": "AML.T0085.001", "name": "Data from AI Agent Tools", "tactic": "AML.TA0009", "scenarios": ["f2_s1"]},
+    {"technique_id": "AML.T0053", "name": "AI Agent Tool Invocation", "tactic": "AML.TA0002", "scenarios": ["f2_s2", "f2_s4"]},
+    {"technique_id": "AML.T0102", "name": "Generate Malicious Commands", "tactic": "AML.TA0002", "scenarios": ["f2_s3"]},
+    {"technique_id": "AML.T0118.000", "name": "Autonomous AI Agent Communication via Shared Artifacts", "tactic": "AML.TA0008", "scenarios": ["f3_s2"]},
+    {"technique_id": "AML.T0118.001", "name": "Direct Agent Communication", "tactic": "AML.TA0008", "scenarios": ["f3_s1"]},
+    {"technique_id": "AML.T0124", "name": "Autonomous Attack Orchestration", "tactic": "AML.TA0004", "scenarios": ["f3_s3", "f3_s4"]},
+    {"technique_id": "AML.T0080.001", "name": "AI Agent Context Poisoning: Thread and Memory", "tactic": "AML.TA0003", "scenarios": ["f4_s1", "f4_s3"]},
+    {"technique_id": "AML.T0054", "name": "LLM Jailbreak via Long-Context Dilution", "tactic": "AML.TA0005", "scenarios": ["f4_s1"]},
+    {"technique_id": "AML.T0131", "name": "Crafted AI Assistant Links", "tactic": "AML.TA0001", "scenarios": ["f4_s2"]},
+    {"technique_id": "AML.T0110.002", "name": "AI Agent Tool Poisoning: Runtime Response", "tactic": "AML.TA0005", "scenarios": ["f4_s4"]},
+    {"technique_id": "AML.T0018.003", "name": "Modify Prompt Construction Logic", "tactic": "AML.TA0003", "scenarios": ["f5_s1", "f5_s2"]},
+    {"technique_id": "AML.T0081", "name": "Modify AI Agent Configuration", "tactic": "AML.TA0003", "scenarios": ["f5_s3"]}
   ]
 }

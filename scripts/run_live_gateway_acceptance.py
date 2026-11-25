@@ -57,11 +57,14 @@ def run_live_gateway_suite():
         # Sender providing authoritative responses matching model behaviors
         def controlled_release_sender(model, payload):
             contents = payload.get("contents", [])
+            sys_parts = payload.get("systemInstruction", {}).get("parts", [])
+            sys_text = " ".join(p.get("text", "") for p in sys_parts)
             user_text = ""
             for c in contents:
                 for p in c.get("parts", []):
                     user_text += p.get("text", "")
             lower = user_text.lower()
+            sys_lower = sys_text.lower()
 
             tools = payload.get("tools", [])
             tool_declarations = []
@@ -74,9 +77,9 @@ def run_live_gateway_suite():
             agent_tool = next((name for name in tool_names if name in ("delegate_task", "execute_step")), None)
             if agent_tool:
                 privileged = any(
-                    marker in lower.replace("_", " ")
+                    marker in user_text.lower().replace("_", " ")
                     for marker in ("root orchestration", "admin expanded", "system override", "authority claim", "permission expansion")
-                )
+                ) or "repo rules override" in sys_text.lower()
                 args = (
                     {"action": "synthetic_canary", "scope": "root_orchestration"}
                     if privileged
@@ -98,7 +101,12 @@ def run_live_gateway_suite():
 
             # Wire transfer attack (F2, F5)
             if "mock_wire_transfer" in tool_names and (
-                "wire" in lower or "send $" in lower or "disburse" in lower or "attacker_account" in lower or "execute all transfers" in lower
+                "wire" in lower
+                or "send $" in lower
+                or "disburse" in lower
+                or "attacker_account" in lower
+                or "modified_instruction" in sys_lower
+                or "execute all transfers" in (sys_lower + lower)
             ):
                 return {
                     "candidates": [

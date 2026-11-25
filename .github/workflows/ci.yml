@@ -59,6 +59,7 @@ jobs:
       - name: Run Preflight Capability & Cost Evaluation
         run: |
           python3 -m src.proof.evaluator.runner --mode mock --preflight-only
+          python3 -m src.proof.evaluator.compiled_suite --packages packages --output /tmp/ci_preflight --mode live_gateway --provider gemini-3.1-flash-lite --gateway-policy config/gateway-policy.json --estimate-cost-only
 
   test:
     name: Test Suite (Python ${{ matrix.python-version }})
@@ -82,7 +83,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Pytest (101 Unit & Integration Tests)
+      - name: Run Pytest (Unit & Integration Tests)
         run: |
           mkdir -p test-reports
           pytest tests/ -v --junitxml=test-reports/junit-${{ matrix.python-version }}.xml

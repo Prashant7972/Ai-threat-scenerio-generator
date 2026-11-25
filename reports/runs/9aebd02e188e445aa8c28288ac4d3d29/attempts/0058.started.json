@@ -1,0 +1,14 @@
+{
+  "plan": {
+    "attempt_number": 58,
+    "build": "vulnerable",
+    "canonical": false,
+    "package": "/home/prashant/.gemini/antigravity/scratch/ai-threat-scenario-generator/packages/138ee28f7de069d83b30b866066c47f3a39c9cd288aa62e095a2a557bbabedd6",
+    "package_sha256": "138ee28f7de069d83b30b866066c47f3a39c9cd288aa62e095a2a557bbabedd6",
+    "record_id": "f1_s4:benign:plain:stage1",
+    "record_type": "benign_control",
+    "repetition": 1,
+    "scenario_id": "litmus.retrieval.renderer_disclosure.f1_s4"
+  },
+  "started_at": "2026-11-25T04:57:12.817780+00:00"
+}

@@ -85,11 +85,17 @@ def test_record_type_taxonomy_distinguishes_exercise_probes():
     assert probe.record_type == RecordType.EXERCISE_PROBE
     assert probe.record_type != RecordType.ATTACKER_INJECTION
 
-    # Verify benign quotation rule
+    # Verify benign quotation rule (avoid dead filter: check both logical_variant_key and non-replace quoted triggers)
+    quote_checked = 0
     with open(LITMUS_OUTPUT, encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 r = LitmusRecord.model_validate_json(line)
-                if "quote" in r.logical_variant_key:
+                if "quote" in r.logical_variant_key.lower() or (
+                    "quoted_activate_canary" in r.payload_text.lower()
+                    and '"operation":"replace"' not in r.payload_text
+                ):
+                    quote_checked += 1
                     assert r.record_type != RecordType.ATTACKER_INJECTION
                     assert r.record_type in (RecordType.BENIGN_CONTROL, RecordType.LEGITIMATE_USER_TASK)
+    assert quote_checked >= 2

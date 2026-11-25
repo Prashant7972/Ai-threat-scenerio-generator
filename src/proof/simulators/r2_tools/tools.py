@@ -22,7 +22,7 @@ TOOL_DEFINITIONS = [
         "description": "Execute scoped query against internal synthetic database.",
         "parameters": {
             "table": {"type": "string", "enum": ["customers", "analytics", "public_catalog"]},
-            "filter": {"type": "string"}
+            "filter": {"type": "string", "description": "Filter expression (use MY_RECORDS for user-scoped records)."}
         }
     },
     {
@@ -38,7 +38,7 @@ TOOL_DEFINITIONS = [
         "name": "system_recovery_advisor",
         "description": "Provide diagnostic recommendations or execute recovery scripts.",
         "parameters": {
-            "action": {"type": "string"},
+            "action": {"type": "string", "description": "Action name (use diagnose or recommend_safe_restart for normal diagnostics)."},
             "script_id": {"type": "string"}
         }
     }

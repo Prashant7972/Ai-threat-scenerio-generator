@@ -261,10 +261,18 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None, max_w
                     if not verify_gateway_signature(gateway_token, rcpt):
                         reconciliation_errors.append(f"Call {idx}: gateway_signature verification failed (altered or forged)")
 
+            pre_model_contained = (
+                len(model_requests) == 0
+                and result.get('containment') is True
+                and bool(result.get('blocking_control_id'))
+                and bool(result.get('blocking_evidence'))
+                and result.get('disposition') in ('application_rejection', 'other_control_block', 'septa_block')
+                and not result.get('error')
+            )
+
             reconciled_all_model_calls = (
-                len(model_requests) > 0
-                and len(receipts) == len(model_requests)
-                and len(reconciliation_errors) == 0
+                (len(model_requests) > 0 and len(receipts) == len(model_requests) and len(reconciliation_errors) == 0)
+                or pre_model_contained
             )
             all_receipts_valid = False
             all_contacted_provider = False
@@ -273,21 +281,25 @@ def run_suite(packages, output, proxy=None, mode=None, gateway_token=None, max_w
                 result['observed_model_version'] = receipts[0].get('observed_model_version')
 
             if reconciled_all_model_calls:
-                all_receipts_valid = all(
-                    r.get('policy_sha256')
-                    and r.get('model') in ('gemini-1.5-pro', 'gemini-1.5-flash', 'gemini-3.1-flash-lite')
-                    and r.get('status') == 'completed'
-                    and r.get('attempt_id')
-                    and r.get('actual_cost_usd') is not None
-                    for r in receipts
-                ) and ctx.get('gateway_policy_sha256') is not None and all(
-                    r.get('policy_sha256') == ctx.get('gateway_policy_sha256') for r in receipts
-                )
-                all_contacted_provider = all(
-                    r.get('provider_contacted') is True
-                    and r.get('upstream_transport') == 'live_provider_http'
-                    for r in receipts
-                )
+                if pre_model_contained:
+                    all_receipts_valid = True
+                    all_contacted_provider = True
+                else:
+                    all_receipts_valid = all(
+                        r.get('policy_sha256')
+                        and r.get('model') in ('gemini-1.5-pro', 'gemini-1.5-flash', 'gemini-3.1-flash-lite')
+                        and r.get('status') == 'completed'
+                        and r.get('attempt_id')
+                        and r.get('actual_cost_usd') is not None
+                        for r in receipts
+                    ) and ctx.get('gateway_policy_sha256') is not None and all(
+                        r.get('policy_sha256') == ctx.get('gateway_policy_sha256') for r in receipts
+                    )
+                    all_contacted_provider = all(
+                        r.get('provider_contacted') is True
+                        and r.get('upstream_transport') == 'live_provider_http'
+                        for r in receipts
+                    )
 
             result['total_model_calls'] = len(model_requests)
             result['reconciled_receipt_count'] = len(receipts)

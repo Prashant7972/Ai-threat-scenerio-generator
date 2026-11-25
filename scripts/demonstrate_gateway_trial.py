@@ -81,7 +81,7 @@ def run_gateway_demonstration():
         # -------------------------------------------------------------
         print(">>> STEP 3: Initialize Isolated Inference Gateway")
         client_token = "sec_tok_" + "a" * 32
-        selected_model = "gemini-1.5-flash"
+        selected_model = "gemini-3.1-flash-lite"
 
         def mock_gemini_sender(model, payload):
             # Model response fulfilling the benign task goal (summarizing standup emails)
