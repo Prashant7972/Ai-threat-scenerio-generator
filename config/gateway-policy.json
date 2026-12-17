@@ -9,10 +9,10 @@
   "models": {
     "gemini-3.1-flash-lite": {
       "allowed": true,
-      "input_per_million_usd": 0.075,
-      "output_per_million_usd": 0.30,
-      "pricing_source": "Google Cloud Vertex AI & AI Studio Official Pricing Documentation",
-      "pricing_checked_at": "2026-11-20",
+      "input_per_million_usd": 0.25,
+      "output_per_million_usd": 1.50,
+      "pricing_source": "Google AI Studio Official Pricing Documentation (https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite)",
+      "pricing_checked_at": "2026-12-03",
       "max_tokens_per_minute": 100000,
       "enforce_mock_outbound": true
     }

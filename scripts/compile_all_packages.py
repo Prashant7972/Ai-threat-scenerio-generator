@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 import yaml  # noqa: E402
 
 from src.generator.compiler import compile_reviewed_spec  # noqa: E402
+from src.generator.contract import PROJECT_VERSION  # noqa: E402
 from src.proof.evaluator.package_runner import load_package  # noqa: E402
 
 PACKAGES_DIR = ROOT / "packages"
@@ -53,7 +54,8 @@ def compile_packages() -> list[Path]:
 
     manifest = {
         "release_version": "1.0.0",
-        "approved_date": "2026-11-20",
+        "project_version": PROJECT_VERSION,
+        "approved_date": "2026-12-03",
         "reviewer": "Juby",
         "review_status": "APPROVED_FOR_RELEASE",
         "total_scenarios": len(package_paths),
@@ -62,6 +64,7 @@ def compile_packages() -> list[Path]:
             {
                 "spec_id": spec_loaded.spec_id,
                 "scenario_id": spec_loaded.scenario_id,
+                "scenario_version": spec_loaded.version,
                 "target_profile": spec_loaded.target_profile.id,
                 "package_hash": p.name,
                 "package_path": f"packages/{p.name}",

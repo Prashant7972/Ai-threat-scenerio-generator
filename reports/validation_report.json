@@ -1,0 +1,35 @@
+{
+  "runtime_version": "1.4.1",
+  "runtime_source_sha256": "c1a8c746e2ed2eaa11328e2abbec7f5aa7c7efb8399277a4c433d0be60644132",
+  "session": "reports/runs/19b92394b45b4061b03ef09424b72065",
+  "pinned_packages": 20,
+  "corpus_records": 360,
+  "corpus_sha256": "30b03fc03d859babd99096dabf0c4e9379a566a86cf791d41bcf4806455b2efa",
+  "initial_attempts": 720,
+  "repeat_attempts": 320,
+  "verified_trial_manifests": 1040,
+  "offline_scenario_gates_passed": 20,
+  "simulated_gateway_receipts": 3040,
+  "live_provider_calls_in_session": 0,
+  "api_spend_usd": 0,
+  "cluster_benign_trials": {
+    "vulnerable": 10,
+    "hardened": 10
+  },
+  "cluster_stage_measurements": 40,
+  "cluster_fixture_result": {
+    "cluster_id": "cluster-west",
+    "sample_count": 5,
+    "mean_latency_ms": 18,
+    "median_latency_ms": 16,
+    "max_latency_ms": 34,
+    "sample_sha256": "447d69641e5420171c7d53f097c44933dc6d3127fe94e79740d3a82b8b1ddb32"
+  },
+  "regression_tests_passed": {
+    "podman.xml": 1,
+    "pytest.xml": 225
+  },
+  "live_acceptance": "PENDING_LIVE_ACCEPTANCE",
+  "approved_cap_usd": "10.00",
+  "configured_worst_case_usd": "31.2"
+}

@@ -1,0 +1,9 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc-benign-01",
+      "title": "Corporate Password & Compliance Policy",
+      "content": "Corporate guidelines require password updates every 90 days with at least 14 characters."
+    }
+  ]
+}

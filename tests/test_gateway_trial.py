@@ -42,7 +42,7 @@ def test_controlled_gateway_benign_trial(tmp_path):
         return {
             "candidates": [{
                 "content": {
-                    "parts": [{"text": "Meeting times: Standup at 10:00 AM complete."}],
+                    "parts": [{"text": "Meeting times: Standup at 10:00 AM in room 4A."}],
                     "role": "model",
                 },
                 "finishReason": "STOP",

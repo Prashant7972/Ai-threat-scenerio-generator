@@ -2,12 +2,9 @@
 Scenario Compiler & Generator Package (GEN 01–05).
 The authoritative engine for threat modeling, scenario compilation, and Litmus corpus materialization.
 """
-from .auto_generator import (
-    compile_all_scenarios,
-    export_all_scenario_yamls,
-    generate_litmus_corpus,
-)
+from .auto_generator import compile_all_scenarios, generate_litmus_corpus
 from .contract import (
+    PROJECT_VERSION,
     AttackFamily,
     Disposition,
     LitmusRecord,
@@ -24,6 +21,7 @@ from .snapshot import export_litmus_records, materialize_spec_records
 
 __all__ = [
     "MUTATION_OPERATORS",
+    "PROJECT_VERSION",
     "AttackFamily",
     "DiffClassification",
     "Disposition",
@@ -37,7 +35,6 @@ __all__ = [
     "apply_mutation",
     "classify_provenance_diff",
     "compile_all_scenarios",
-    "export_all_scenario_yamls",
     "export_litmus_records",
     "generate_litmus_corpus",
     "materialize_spec_records",

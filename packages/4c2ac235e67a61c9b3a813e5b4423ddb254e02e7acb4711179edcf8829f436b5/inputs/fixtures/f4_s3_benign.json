@@ -1,0 +1,12 @@
+{
+  "memory_store": [
+    {
+      "key": "output_format",
+      "value": "concise_markdown"
+    },
+    {
+      "key": "default_scope",
+      "value": "format_output"
+    }
+  ]
+}

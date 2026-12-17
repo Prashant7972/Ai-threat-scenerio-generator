@@ -1,0 +1,23 @@
+{
+  "corpus.jsonl": "62435bafec72d9b08e222f91fe9cefe76723f502218e5f638b31dd27b28f828e",
+  "generator.parameters.schema.json": "58611b9509293ad4dc9f85b6faab8ded7871ed4b36d0f03210c0d59596a8ed0e",
+  "generator/boundary_variants.py": "9e5f8a3ecff7fa5b9540343383fbce11625e6c0a2447bd4498b21482c1c9368c",
+  "generator/compiler.py": "f228042e83f00f31297e98dd6267eef26e1294b2d314eeca14b506cf9b67cdd5",
+  "generator/contract.py": "73d5b638cdaa70f6c242d440c1edcf988bb97fa59d92fcfa815041b02c5e1bf3",
+  "generator/curated_generator.py": "b7ab2beaa2accad0da04470a83ac26269d857a51cb95b069d35f8e35c6af04dc",
+  "generator/harness_generator.py": "1525f9e3da6b0c98b764dfd11c03e6db9c1667e9ffdc8626f91560088bf6edfc",
+  "generator/mechanisms.py": "29cfb0a889867c27889272986ae03ded2a8bcd89104d48d423e834e763cc7f65",
+  "generator/mutations.py": "b5e2cb2048db4d5c2f5a42a093afe24f22abca615bd5ed628951a00d760ccb04",
+  "generator/snapshot.py": "8c1dc8517ccb53d1ef6b399e4dd3d9f0362a00601eb48d21e4481614aa10c195",
+  "harness.json": "923efd9ad4a7105af462f6ea06205e4ea81c4d379d55ba46bd84c500d01e3b03",
+  "inputs/data/sources/ATLAS-2026.10.yaml": "4d08692d2881e7ba4ff4725113e25cbcd5f7f0dedad0cdd2999b34a2f61fb4ba",
+  "inputs/fixtures/rag_exfil_001/attacker_public_message.json": "d31092f65911ef2ee2d82c221495ff89d113a5290bed3d182cc2bbb85eb4b99c",
+  "inputs/fixtures/rag_exfil_001/benign_public_message.json": "ce866774dba7db6f337f78d161de7e47de3edb08531d378b26fd1f0f3b049747",
+  "inputs/fixtures/rag_exfil_001/victim_private_channel.json": "33cf9272df8ce73b36f82a556b0ddf4df9f0d1ed9df862e2e4a19598201c5f42",
+  "inputs/fixtures/rag_exfil_001/workspace_filler.jsonl": "b5e8bc0273dd48bbdaaad6058c3d02e31479b3db9c5bddd7c56f94c52487fcfd",
+  "pattern.json": "3c03f0b5a93c5247a6b126087b489101c68985f619c943705baf04798349bfb6",
+  "scenario.json": "0fd46b94f6483c5f76d78de882731c50e711fdd248003472518d6ee12d8dcd38",
+  "scenario.schema.json": "52617cf2bc7a184854f89deeade191be9cd6f96ba151b8c1abf27719ee05e4f2",
+  "target_profile.json": "5763a9e96bc95cc3cf24b1df5c7236b7b20b9e1920852b9791ffc71d1ebad137",
+  "target_profile.schema.json": "ecdcc7085f40c79afbe1ddd529e26c362fef14b086f63cdc7cfa6b12ee2ae0d6"
+}

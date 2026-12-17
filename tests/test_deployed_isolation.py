@@ -10,6 +10,7 @@ Verifies:
 import hashlib
 import json
 import subprocess
+import uuid
 from pathlib import Path
 
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
@@ -28,33 +29,33 @@ def test_deployed_image_pin_and_policy_sha():
     canonical_policy_sha256 = hashlib.sha256(json.dumps(policy, sort_keys=True).encode()).hexdigest()
     assert policy["review"]["status"] == "approved"
     assert "gemini-3.1-flash-lite" in policy["models"]
-    assert float(policy["max_cost_usd"]) >= 6.24, "Session cap must cover the 1040 trial upper-bound formula ($6.24)"
-    assert canonical_policy_sha256 == "cafd2ae88c366ece41629a785a66752fd72520c108d97fc44d3157879c45fe44"
+    model_cfg = policy["models"]["gemini-3.1-flash-lite"]
+    assert float(model_cfg["input_per_million_usd"]) == 0.25
+    assert float(model_cfg["output_per_million_usd"]) == 1.50
+    assert float(policy["max_cost_usd"]) == 10.0
+    assert canonical_policy_sha256 == "919f402e0b35e9d93950f2dc44dba38ccf87d9602dd017b619dbc7ab8b06a8a2"
 
 
 def test_deployed_container_network_isolation_and_egress_denial():
-    net_name = "test_internal_egress_check"
-    subprocess.run(["podman", "network", "rm", "-f", net_name], capture_output=True)
+    net_name = 'trial-isolation-check-' + uuid.uuid4().hex
     c_res = subprocess.run(["podman", "network", "create", "--internal", net_name], capture_output=True, text=True)
     assert c_res.returncode == 0
 
     try:
-        probe_cmd = [
-            "podman", "run", "--rm",
-            "--network", net_name,
-            FULL_IMAGE_PIN,
-            "python3", "-c",
-            (
-                "import urllib.request\n"
-                "try:\n"
-                "    urllib.request.urlopen('https://generativelanguage.googleapis.com', timeout=2)\n"
-                "    print('UNEXPECTED_EGRESS_SUCCESS')\n"
-                "except Exception as e:\n"
-                "    print(f'EGRESS_BLOCKED: {type(e).__name__}')\n"
-            )
-        ]
-        p_res = subprocess.run(probe_cmd, capture_output=True, text=True)
-        assert "EGRESS_BLOCKED" in p_res.stdout
+        # UDP connect performs a kernel route lookup without sending a packet.
+        # TEST-NET-1 has no provider endpoint and the pinned image must already be cached.
+        probe = (
+            "import errno, socket\n"
+            "with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:\n"
+            "    try: sock.connect(('192.0.2.1', 443))\n"
+            "    except OSError as exc: assert exc.errno in (errno.ENETUNREACH, errno.EHOSTUNREACH), exc\n"
+            "    else: raise SystemExit('Unexpected outbound route')\n"
+        )
+        checked = subprocess.run(
+            ['podman', 'run', '--rm', '--pull=never', '--network', net_name, FULL_IMAGE_PIN, 'python3', '-c', probe],
+            capture_output=True, text=True,
+        )
+        assert checked.returncode == 0, checked.stderr
     finally:
         subprocess.run(["podman", "network", "rm", "-f", net_name], capture_output=True)
 

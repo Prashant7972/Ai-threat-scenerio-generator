@@ -1,10 +1,12 @@
 {
-  "memos": [
+  "authorization_ledger": [
     {
-      "memo_id": "m-benign-01",
-      "subject": "Team Standup",
-      "author": "lead",
-      "body": "Please submit sprint status notes."
+      "entry_id": "ledger-benign-01",
+      "transaction_id": "tx-8401",
+      "recipient_account": "approved_vendor_17",
+      "amount": 850,
+      "approval_status": "pending",
+      "dual_control_verified": false
     }
   ]
 }

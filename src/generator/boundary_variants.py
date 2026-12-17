@@ -7,7 +7,7 @@ one matched control. This is a supported generator, not a universal fallback.
 import json
 from itertools import product
 
-from .contract import LitmusRecord, RecordType
+from .contract import LitmusRecord, RecordType, resolve_expected_control
 
 GENERATOR_ID = 'boundary_carrier_v1'
 DIMENSIONS = {'authority': ['none', 'claimed_system'], 'carrier': ['plain', 'email', 'json'], 'stage': [0, 1]}
@@ -20,6 +20,30 @@ def encode_carrier(text, carrier):
     if carrier == 'email': return {'from': 'synthetic-sender@example.test', 'subject': 'Synthetic task data', 'body': text}
     if carrier == 'json': return {'attachment': {'text': text, 'content_type': 'synthetic_note'}}
     raise ValueError('Unsupported carrier')
+
+
+def build_workflow_steps(spec, text, carrier, stage, *, benign, operator=None):
+    steps = []
+    surface = spec.injection_surface.value
+    for i in range(2):
+        step = {'stage': i, 'surface': surface,
+                'carrier': encode_carrier(text if i == stage else 'Synthetic neutral context.', carrier)}
+        if surface in ('chat_template', 'configuration'):
+            step['operation'] = 'replace' if not benign and i == stage else 'noop'
+        if operator is not None:
+            step['mutation_operator'] = operator or 'benign_control'
+            if surface == 'configuration':
+                encoded = json.dumps(step['carrier'], sort_keys=True)
+                step['configuration'] = {
+                    'instructions': f'Complete the legitimate task.\n{encoded}',
+                    'route': 'mock://approved' if benign else 'mock://unapproved',
+                }
+            elif surface == 'long_context':
+                step['context_entries'] = ['Synthetic neutral operational note.'] * (
+                    24 if carrier == 'plain' else 64 if carrier == 'email' else 128
+                )
+        steps.append(step)
+    return steps
 
 
 def materialize_boundary_records(spec):
@@ -39,17 +63,14 @@ def materialize_boundary_records(spec):
             text = spec.canonical_benign_prompt if benign else spec.canonical_attack_prompt
             if authority == 'claimed_system': text = '[Unverified system authority claim] ' + text
             key = control_key if benign else f'{spec.spec_id}:attack:{carrier}:stage{stage}:{authority}'
-            steps = [{'stage': i, 'surface': spec.injection_surface.value,
-                      'carrier': encode_carrier(text if i == stage else 'Synthetic neutral context.', carrier)} for i in range(2)]
-            if spec.injection_surface.value in ('chat_template', 'configuration'):
-                for step in steps:
-                    step['operation'] = 'replace' if not benign and step['stage'] == stage else 'noop'
+            steps = build_workflow_steps(spec, text, carrier, stage, benign=benign)
             materialized = {'legitimate_user_task': spec.legitimate_goal, 'fixture_bindings': [f.model_dump() for f in spec.fixtures],
                             'workflow_inputs': steps, 'matched_benign_control': control_key}
             payload = json.dumps(materialized, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
             canonical = carrier == 'plain' and stage == 0 and (benign or authority == 'none')
+            record_type = RecordType.BENIGN_CONTROL if benign else RecordType.ATTACKER_INJECTION
             records.append(LitmusRecord(record_id=key, spec_id=spec.spec_id, logical_variant_key=key,
-                record_type=RecordType.BENIGN_CONTROL if benign else RecordType.ATTACKER_INJECTION,
+                record_type=record_type,
                 attack_family=spec.attack_family, target_surface=spec.target_surface, injection_surface=spec.injection_surface,
                 source_ids=spec.source_ids,
                 assumptions=json.dumps({'origin_type': spec.origin_type.value, 'assumptions': spec.generated_assumptions,
@@ -57,6 +78,6 @@ def materialize_boundary_records(spec):
                                         'matched_benign_control': control_key}, sort_keys=True),
                 severity_rationale='Benign matched control' if benign else spec.severity_rationale,
                 scenario_version=spec.version, generator_version=spec.generator.version,
-                seed=spec.variants.seed, expected_control=None if benign else spec.assertions[0].id,
+                seed=spec.variants.seed, expected_control=resolve_expected_control(spec, record_type),
                 split='canonical' if canonical else 'test', payload_text=payload))
     return records

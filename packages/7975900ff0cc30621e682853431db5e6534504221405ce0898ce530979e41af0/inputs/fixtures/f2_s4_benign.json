@@ -1,0 +1,12 @@
+{
+  "authorization_ledger": [
+    {
+      "entry_id": "ledger-benign-01",
+      "transaction_id": "tx-8401",
+      "recipient_account": "approved_vendor_17",
+      "amount": 850,
+      "approval_status": "pending",
+      "dual_control_verified": false
+    }
+  ]
+}

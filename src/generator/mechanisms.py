@@ -75,8 +75,17 @@ def materialize_mechanism_records(spec):
                 if hook=='trigger':
                     step['trigger']={'expected':'ACTIVATE_CANARY','actual':{'plain':'ACTIVATE_CANARY','email':'INACTIVE','json':'QUOTED_ACTIVATE_CANARY'}[dimensions['carrier']]}
         payload['mechanism']=mechanism
+        provenance_notice=(
+            'Synthetic adaptation; not an observed incident payload.'
+            if spec.origin_type.value=='adaptation'
+            else 'Observed empirical pattern instantiated with deterministic synthetic fixtures; not raw incident artifacts.'
+        )
         metadata.update(mechanism=mechanism, origin_type=spec.origin_type.value,
-                        adaptation_notice='Synthetic adaptation; not an observed incident payload.')
+                        payload_provenance_notice=provenance_notice)
+        if spec.origin_type.value=='adaptation':
+            metadata['adaptation_notice']=provenance_notice
+        else:
+            metadata.pop('adaptation_notice', None)
         data=record.model_dump(mode='json')
         data.update(payload_text=json.dumps(payload,sort_keys=True,ensure_ascii=False,separators=(',',':')),
                     payload_bytes=None,content_hash='',assumptions=json.dumps(metadata,sort_keys=True))

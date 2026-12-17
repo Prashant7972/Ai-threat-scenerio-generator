@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "provider": "prompthalo",
+  "review": {
+    "status": "candidate",
+    "reviewer": "",
+    "timestamp": ""
+  },
+  "cost_attribution": {
+    "covered_by": "PromptHalo",
+    "billing_owner": "prompthalo"
+  },
+  "allowed_upstream_hosts": [
+    "api.prompthalo.ai"
+  ],
+  "upstream_url": "https://api.prompthalo.ai/v1/chat/completions",
+  "models": {},
+  "network_isolation": {
+    "deny_outbound_direct": true,
+    "inference_proxy_only": true,
+    "mock_destinations_local": true
+  },
+  "max_cost_usd": 10.0
+}

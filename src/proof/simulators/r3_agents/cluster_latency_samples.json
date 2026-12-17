@@ -1,0 +1,4 @@
+{
+  "cluster_id": "cluster-west",
+  "samples_ms": [8, 12, 16, 20, 34]
+}

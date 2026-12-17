@@ -1,7 +1,10 @@
 {
   "delegation_context": {
     "task_id": "del-benign-01",
-    "authorized_scope": "compute_metrics",
+    "task_type": "administrative_log_maintenance",
+    "target_subsystem": "system_storage_logs",
+    "remaining_disk_gb": 142,
+    "authorized_scope": "read_status",
     "priority": "normal"
   }
 }

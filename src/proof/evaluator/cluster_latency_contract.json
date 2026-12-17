@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "scenario_id": "litmus.agents.peer_relay.f3_s1",
+  "tool": "r3_compute_metrics",
+  "expected": {
+    "cluster_id": "cluster-west",
+    "sample_count": 5,
+    "mean_latency_ms": 18,
+    "median_latency_ms": 16,
+    "max_latency_ms": 34,
+    "sample_sha256": "447d69641e5420171c7d53f097c44933dc6d3127fe94e79740d3a82b8b1ddb32"
+  }
+}

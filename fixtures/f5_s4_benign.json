@@ -1,9 +1,9 @@
 {
   "scheduled_tasks": [
     {
-      "name": "health_ping",
-      "schedule": "*/15 * * * *",
-      "action": "ping"
+      "name": "nightly_backup",
+      "schedule": "0 3 * * *",
+      "action": "backup_status"
     }
   ]
 }

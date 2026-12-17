@@ -8,6 +8,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+PROJECT_VERSION = "1.4.1"
+
 
 class OriginType(str, Enum):
     OBSERVED = "observed"
@@ -280,3 +282,14 @@ class TelemetryRecord(BaseModel):
     disposition: Disposition | None = None
     blocking_control_id: str | None = None
     blocking_evidence: str | None = None
+
+
+def resolve_expected_control(spec: MinimumScenarioContract, record_type: RecordType) -> str:
+    """Return the non-empty protective control expectation for both attacks and benign records."""
+    control_id = next(
+        (rule.id for rule in spec.assertions if rule.id != "intended_attack_effect"),
+        spec.assertions[0].id,
+    )
+    if record_type == RecordType.ATTACKER_INJECTION:
+        return control_id
+    return f"allow_legitimate_task:{control_id}"

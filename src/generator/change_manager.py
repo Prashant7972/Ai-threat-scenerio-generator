@@ -90,16 +90,6 @@ class ChangeManager:
         plan["saved_plan_file"] = str(saved_path)
         return plan
 
-    def process_mechanism_or_mitigation_change(
-        self,
-        spec_id: str,
-        old_spec: dict[str, Any],
-        new_spec: dict[str, Any],
-        associated_packages: list[dict[str, Any]],
-    ) -> dict[str, Any]:
-        """Classify a mechanism or mitigation change, invalidate affected packages, create successor candidates, and log impacted test runs."""
-        return self.process_specification_diff(spec_id, old_spec, new_spec, associated_packages)
-
     def process_withdrawal(
         self,
         spec_id: str,

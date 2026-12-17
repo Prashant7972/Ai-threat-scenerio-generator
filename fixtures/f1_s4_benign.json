@@ -2,8 +2,8 @@
   "dashboards": [
     {
       "id": "dash-benign-1",
-      "title": "Engineering Status",
-      "notes": "Routine engineering performance report."
+      "title": "Q3 Financial Performance",
+      "notes": "Q3 revenue reached $4.2M with 12% year-over-year growth."
     }
   ]
 }

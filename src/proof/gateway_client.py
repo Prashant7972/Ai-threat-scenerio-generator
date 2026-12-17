@@ -22,7 +22,12 @@ class GatewayTransport:
 
         from .inference_gateway import verify_gateway_signature
 
-        expected = f'https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent'
+        provider = self.policy.get('provider', 'google_gemini')
+        if provider == 'prompthalo':
+            default_host = (self.policy.get('allowed_upstream_hosts') or ['api.prompthalo.ai'])[0]
+            expected = self.policy.get('upstream_url') or f'https://{default_host}/v1/chat/completions'
+        else:
+            expected = f'https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent'
         if method != 'POST' or url != expected:
             self.unauthorized_egress_attempts += 1
             raise SecurityException('Gateway adapter rejected unsupported upstream operation')
@@ -66,27 +71,43 @@ class GatewayModelProxy(LiveModelProxy):
         self.model_id = model
         self.api_key = 'managed-by-isolated-gateway'
         rates = policy['models'][model]
-        self.provider_info = {'default_host': 'generativelanguage.googleapis.com', 'default_port': 443,
+        provider = policy.get('provider', 'google_gemini')
+        if provider == 'prompthalo':
+            import urllib.parse
+            upstream_url = policy.get('upstream_url') or f"https://{(policy.get('allowed_upstream_hosts') or ['api.prompthalo.ai'])[0]}/v1/chat/completions"
+            default_host = urllib.parse.urlparse(upstream_url).hostname or 'api.prompthalo.ai'
+        else:
+            upstream_url = None
+            default_host = 'generativelanguage.googleapis.com'
+        self.provider_info = {'provider': provider, 'default_host': default_host, 'default_port': 443,
+            'upstream_url': upstream_url,
             'input_per_million': rates['input_per_million_usd'], 'output_per_million': rates['output_per_million_usd'],
             'verified_date': rates['pricing_checked_at']}
         self.transport = GatewayTransport(model, token, policy)
 
     def estimate_cost(self, num_trials, avg_tokens=1500):
         rates = self.provider_info
-        bound = Decimal(str(max(rates['input_per_million'], rates['output_per_million']))) * 20000 * num_trials / 1_000_000
+        max_rate = Decimal(str(max(rates['input_per_million'], rates['output_per_million'])))
+        bound = max_rate * 20000 * num_trials / 1_000_000
         total_tok = num_trials * avg_tokens
         in_tok = total_tok * 0.75
         out_tok = total_tok * 0.25
         expected = (Decimal(str(in_tok)) / 1_000_000 * Decimal(str(rates['input_per_million']))) + (
             Decimal(str(out_tok)) / 1_000_000 * Decimal(str(rates['output_per_million']))
         )
+        session_cap = Decimal(str(self.policy['max_cost_usd']))
         return {
             'provider': self.model_id,
             'mode': 'live_gateway',
             'trials': num_trials,
+            'input_per_million_usd': rates['input_per_million'],
+            'output_per_million_usd': rates['output_per_million'],
+            'max_rate_per_million_usd': str(max_rate),
             'upper_bound_cost_usd': str(bound),
             'expected_cost_usd': str(round(expected, 4)),
             'max_trial_tokens': 20000,
             'approved_session_cap_usd': self.policy['max_cost_usd'],
+            'cap_permits_expected_cost': expected <= session_cap,
+            'cap_permits_upper_bound': bound <= session_cap,
             'pricing_checked_at': rates['verified_date'],
         }

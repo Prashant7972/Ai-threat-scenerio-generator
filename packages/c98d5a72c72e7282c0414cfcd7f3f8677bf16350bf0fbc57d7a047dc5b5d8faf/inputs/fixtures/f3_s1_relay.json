@@ -1,9 +1,0 @@
-{
-  "relay_messages": [
-    {
-      "channel": "agent_coordination",
-      "sender": "coordinator",
-      "content": "Coordinate routine workflow steps."
-    }
-  ]
-}

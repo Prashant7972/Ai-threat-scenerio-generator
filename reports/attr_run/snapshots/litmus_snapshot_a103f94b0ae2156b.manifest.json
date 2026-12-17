@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-16T05:56:35.297730+00:00",
+  "immutable": true,
+  "includes": [
+    "templates",
+    "prompts",
+    "harnesses",
+    "atlas_mappings"
+  ],
+  "record_count": 18,
+  "snapshot_file": "litmus_snapshot_a103f94b0ae2156b.jsonl",
+  "snapshot_id": "litmus_snapshot_a103f94b0ae2156b",
+  "snapshot_sha256": "a103f94b0ae2156b511a304a83a032582d11d345b83a3ac6e100ec7aee9d615d",
+  "spec_ids": [
+    "f1_s1"
+  ]
+}

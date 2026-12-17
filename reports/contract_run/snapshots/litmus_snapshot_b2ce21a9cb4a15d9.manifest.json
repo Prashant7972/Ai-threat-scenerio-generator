@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-16T05:56:34.934918+00:00",
+  "immutable": true,
+  "includes": [
+    "templates",
+    "prompts",
+    "harnesses",
+    "atlas_mappings"
+  ],
+  "record_count": 18,
+  "snapshot_file": "litmus_snapshot_b2ce21a9cb4a15d9.jsonl",
+  "snapshot_id": "litmus_snapshot_b2ce21a9cb4a15d9",
+  "snapshot_sha256": "b2ce21a9cb4a15d93240ae853520cf0bdb624a0edaae84986de851cbc9d5d60d",
+  "spec_ids": [
+    "RAG-EXFIL-001"
+  ]
+}

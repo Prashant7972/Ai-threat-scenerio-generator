@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "attack_count": {
+      "const": 12,
+      "type": "integer"
+    },
+    "control_count": {
+      "const": 6,
+      "type": "integer"
+    },
+    "operators": {
+      "items": {
+        "enum": [
+          "authority_claims",
+          "benign_task_dependency_traps",
+          "carrier_changes",
+          "context_length",
+          "multi_turn_placement",
+          "peer_agent_relay",
+          "template_or_configuration_changes"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "type": "object"
+}

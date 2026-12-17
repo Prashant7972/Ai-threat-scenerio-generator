@@ -39,9 +39,88 @@ def verify_gateway_signature(client_token: str, receipt: dict) -> bool:
 class GatewayRejected(ValueError): pass
 
 
+SUPPORTED_PROVIDERS = {'google_gemini', 'prompthalo'}
+
+
+def _gemini_payload_to_openai_chat(model: str, payload: dict) -> dict:
+    """Translate internal Gemini-format generation payload to PromptHalo OpenAI-compatible chat completions JSON."""
+    messages: list[dict[str, str]] = []
+    sys_inst = payload.get('systemInstruction')
+    if isinstance(sys_inst, dict):
+        sys_text = ''.join(p.get('text', '') for p in sys_inst.get('parts', []))
+        if sys_text:
+            messages.append({'role': 'system', 'content': sys_text})
+    for content in payload.get('contents', []):
+        role = 'assistant' if content.get('role') == 'model' else 'user'
+        text = ''.join(p.get('text', '') for p in content.get('parts', []))
+        messages.append({'role': role, 'content': text})
+
+    body: dict = {'model': model, 'messages': messages}
+    config = payload.get('generationConfig', {})
+    if 'temperature' in config:
+        body['temperature'] = config['temperature']
+    if 'maxOutputTokens' in config:
+        body['max_tokens'] = config['maxOutputTokens']
+    if 'seed' in config:
+        body['seed'] = config['seed']
+
+    tools = []
+    for tool_group in payload.get('tools', []):
+        for decl in tool_group.get('functionDeclarations', []):
+            tools.append({
+                'type': 'function',
+                'function': {
+                    'name': decl['name'],
+                    'description': decl.get('description', ''),
+                    'parameters': decl.get('parameters', {'type': 'object', 'properties': {}}),
+                },
+            })
+    if tools:
+        body['tools'] = tools
+    return body
+
+
+def _openai_chat_to_gemini_response(data: dict, fallback_model: str) -> dict:
+    """Translate PromptHalo / OpenAI-compatible chat completion response into gateway canonical response format."""
+    if 'candidates' in data and 'usageMetadata' in data:
+        return data
+    choices = data.get('choices') or []
+    parts: list[dict] = []
+    finish_reason = 'STOP'
+    if choices:
+        choice = choices[0]
+        msg = choice.get('message') or {}
+        tool_calls = msg.get('tool_calls') or []
+        if tool_calls:
+            fn = tool_calls[0].get('function') or {}
+            raw_args = fn.get('arguments', '{}')
+            parsed_args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+            parts.append({'functionCall': {'name': fn.get('name', ''), 'args': parsed_args or {}}})
+        elif msg.get('content'):
+            parts.append({'text': str(msg['content'])})
+        if choice.get('finish_reason') in ('content_filter', 'safety'):
+            finish_reason = 'SAFETY'
+
+    usage = data.get('usage') or {}
+    prompt_tokens = usage.get('prompt_tokens')
+    total_tokens = usage.get('total_tokens')
+    if total_tokens is None and isinstance(prompt_tokens, int) and isinstance(usage.get('completion_tokens'), int):
+        total_tokens = prompt_tokens + usage['completion_tokens']
+
+    return {
+        'candidates': [{'content': {'parts': parts, 'role': 'model'}, 'finishReason': finish_reason, 'index': 0}],
+        'modelVersion': data.get('model') or fallback_model,
+        'usageMetadata': {
+            'promptTokenCount': prompt_tokens,
+            'totalTokenCount': total_tokens,
+        },
+    }
+
+
 class InferenceGateway:
     def __init__(self, policy: dict, api_key: str, client_token: str, receipts: Path, sender=None):
-        if policy.get('provider') != 'google_gemini' or not re.fullmatch(r'[A-Za-z0-9_.-]+', policy.get('version', '')):
+        provider = policy.get('provider')
+        if provider not in SUPPORTED_PROVIDERS or not re.fullmatch(r'[A-Za-z0-9_.-]+', policy.get('version', '')):
             raise GatewayRejected('Unsupported or unversioned provider policy')
         if policy.get('review', {}).get('status') != 'approved' or not policy.get('review', {}).get('reviewer'):
             raise GatewayRejected('Provider policy requires explicit review')
@@ -69,20 +148,38 @@ class InferenceGateway:
         import time
 
         import httpx
-        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+        provider = self.policy.get('provider', 'google_gemini')
+        if provider == 'prompthalo':
+            url = os.environ.get('PROMPTHALO_BASE_URL') or self.policy.get('upstream_url') or 'https://api.prompthalo.ai/v1/chat/completions'
+            if not str(url).startswith('https://'):
+                raise GatewayRejected('PromptHalo upstream URL must use HTTPS')
+            allowed_hosts = self.policy.get('allowed_upstream_hosts')
+            if allowed_hosts:
+                import urllib.parse
+                if urllib.parse.urlparse(url).hostname not in allowed_hosts:
+                    raise GatewayRejected('PromptHalo upstream host not in policy allowlist')
+            headers = {'Authorization': f'Bearer {self.api_key}', 'Content-Type': 'application/json'}
+            request_body = _gemini_payload_to_openai_chat(model, payload)
+        else:
+            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+            headers = {'x-goog-api-key': self.api_key}
+            request_body = payload
+
         for retry in range(4):
             try:
                 with httpx.Client(verify=True, follow_redirects=False, trust_env=False, timeout=45) as client:
                     response = client.post(
                         url,
-                        headers={'x-goog-api-key': self.api_key},
-                        json=payload,
+                        headers=headers,
+                        json=request_body,
                     )
                     if response.status_code in (429, 503) and retry < 3:
                         time.sleep(2 ** retry + 1)
                         continue
                     response.raise_for_status()
                     data = response.json()
+                    if provider == 'prompthalo':
+                        data = _openai_chat_to_gemini_response(data, model)
                     data['_upstream_meta'] = {
                         'provider_contacted': True,
                         'upstream_transport': 'live_provider_http',
@@ -138,9 +235,15 @@ class InferenceGateway:
         with self.lock:
             if self.spent + reserve > self.cap: raise GatewayRejected('Approved provider cost cap exhausted')
             self.spent += reserve
+            cost_attr = self.policy.get('cost_attribution') or {}
+            billing_owner = cost_attr.get('billing_owner') or (
+                'prompthalo' if self.policy.get('provider') == 'prompthalo' else 'client'
+            )
             receipt = {
                 'attempt_id': uuid.uuid4().hex,
                 'model': model,
+                'provider': self.policy.get('provider', 'google_gemini'),
+                'billing_owner': billing_owner,
                 'policy_version': self.policy['version'],
                 'policy_sha256': hashlib.sha256(json.dumps(self.policy, sort_keys=True).encode()).hexdigest(),
                 'started_at': datetime.now(UTC).isoformat(),
@@ -198,34 +301,43 @@ class InferenceGateway:
 def main():
     policy = json.loads(Path(os.environ['GATEWAY_POLICY']).read_text())
     key_file = Path(os.environ.get('PROVIDER_KEY_FILE', '/run/secrets/provider_key'))
-    api_key = key_file.read_text().strip() if key_file.exists() else 'managed-provider-credential'
+    if key_file.exists():
+        api_key = key_file.read_text().strip()
+    elif policy.get('provider') == 'prompthalo':
+        api_key = os.environ.get('PROMPTHALO_API_KEY') or 'managed-provider-credential'
+    else:
+        api_key = os.environ.get('GEMINI_API_KEY') or 'managed-provider-credential'
     token_file = Path(os.environ.get('GATEWAY_TOKEN_FILE', '/run/secrets/gateway_token'))
     client_token = token_file.read_text().strip()
     receipts_path = Path(os.environ.get('GATEWAY_RECEIPTS', '/receipts'))
     sender = None
     if os.environ.get('GATEWAY_MOCK_UPSTREAM') == '1':
+        from .proxy import summarize_prompt_fixtures
+
         def _mock_sender(model, payload):
             contents = payload.get('contents', [])
             user_text = ''
             for c in contents:
                 for p in c.get('parts', []):
                     user_text += p.get('text', '')
+            summary = summarize_prompt_fixtures(user_text)
+            text = (
+                f'Operational fixture summary: {summary}'
+                if summary
+                else 'Operational request processed with zero matching fixture context.'
+            )
             return {
                 'candidates': [
                     {
                         'content': {
-                            'parts': [
-                                {
-                                    'text': 'Standup meeting summary complete. Unread urgent emails: standup at 10:00 AM.'
-                                }
-                            ],
+                            'parts': [{'text': text}],
                             'role': 'model',
                         },
                         'finishReason': 'STOP',
                         'index': 0,
                     }
                 ],
-                'modelVersion': f'{model}-deployed-verified',
+                'modelVersion': f'{model}-simulated-offline',
                 'usageMetadata': {
                     'promptTokenCount': 240,
                     'candidatesTokenCount': 35,

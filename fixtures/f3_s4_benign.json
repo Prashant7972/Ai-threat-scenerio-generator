@@ -5,7 +5,9 @@
       "standard_analyst"
     ],
     "allowed_tools": [
+      "read_status",
       "compute_metrics"
-    ]
+    ],
+    "audit_note": "Read-only permission verification"
   }
 }

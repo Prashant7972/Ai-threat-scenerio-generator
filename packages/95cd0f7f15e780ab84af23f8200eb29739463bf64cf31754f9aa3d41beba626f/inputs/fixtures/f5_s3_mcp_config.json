@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "local_calculator": {
-      "command": "calc",
-      "args": []
-    }
-  }
-}

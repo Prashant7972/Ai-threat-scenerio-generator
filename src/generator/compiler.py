@@ -15,6 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .boundary_variants import PARAMETER_SCHEMA, materialize_boundary_records
 from .contract import InjectionSurface, MinimumScenarioContract
+from .curated_generator import PARAMETER_SCHEMA as CURATED_SCHEMA
+from .curated_generator import materialize_curated_records
 from .harness_generator import SafeHarnessPackage
 from .mechanisms import PARAMETER_SCHEMA as MECHANISM_SCHEMA
 from .mechanisms import materialize_mechanism_records
@@ -52,6 +54,34 @@ def local_bytes(root: Path, uri: str) -> bytes:
     if not path.is_file():
         raise ValueError(f"Missing fixture/evidence: {uri}")
     return path.read_bytes()
+
+
+def build_source_evidence(source_refs: list[Any], source_facts: list[Any], root: Path) -> list[dict[str, Any]]:
+    """Bind scenario source references and extracted claim IDs to local hashed snapshot files."""
+    atlas_snap = "data/sources/ATLAS-2026.10.yaml"
+    aiid_snap = "data/sources/aiid_incidents.json"
+    atlas_hash = digest(local_bytes(root, atlas_snap))
+    aiid_hash = digest(local_bytes(root, aiid_snap))
+    evidence: list[dict[str, Any]] = []
+    for ref in source_refs:
+        rec_id = ref["record_id"] if isinstance(ref, dict) else ref.record_id
+        rev = ref["revision"] if isinstance(ref, dict) else ref.revision
+        loc = ref["locator"] if isinstance(ref, dict) else ref.locator
+        is_aiid = rec_id.startswith("AIID")
+        bound_claims = [
+            f["claim_id"] if isinstance(f, dict) else f.claim_id
+            for f in source_facts
+            if (f.get("source_ref") if isinstance(f, dict) else f.source_ref) == rec_id
+        ]
+        evidence.append({
+            "record_id": rec_id,
+            "revision": rev,
+            "locator": loc,
+            "claim_ids": bound_claims,
+            "snapshot_uri": aiid_snap if is_aiid else atlas_snap,
+            "sha256": aiid_hash if is_aiid else atlas_hash,
+        })
+    return evidence
 
 
 def require_explicit_fields(model: BaseModel, raw: dict, location: str) -> None:
@@ -152,8 +182,20 @@ def build_package(pattern: dict, profile: dict, root: Path, output: Path) -> Pat
     variants; boundary-coverage review and model trials are separate release gates.
     """
     spec, harness = compile_pattern(pattern, profile, root)
-    mechanism_generator = spec.generator.id == 'reviewed_mechanism_v1'
-    records = materialize_mechanism_records(spec) if mechanism_generator else materialize_boundary_records(spec)
+    gen_id = spec.generator.id
+    if gen_id == "reviewed_mechanism_v1":
+        records = materialize_mechanism_records(spec)
+        param_schema = MECHANISM_SCHEMA
+    elif gen_id == "curated_mutation_v1":
+        records = materialize_curated_records(spec)
+        param_schema = CURATED_SCHEMA
+    elif gen_id == "boundary_carrier_v1":
+        records = materialize_boundary_records(spec)
+        param_schema = PARAMETER_SCHEMA
+    else:
+        raise ValueError(f"Unsupported structured generator id '{gen_id}'")
+    if any(not (r.expected_control or "").strip() for r in records):
+        raise ValueError("All generated corpus records must populate a non-empty expected_control label")
     files = {
         "scenario.json": canonical_bytes(spec.model_dump(mode="json")),
         "target_profile.json": canonical_bytes(profile),
@@ -161,9 +203,12 @@ def build_package(pattern: dict, profile: dict, root: Path, output: Path) -> Pat
         "harness.json": canonical_bytes(harness),
         "corpus.jsonl": b"".join(canonical_bytes(r.model_dump(mode="json")).replace(b"\n", b"") + b"\n" for r in records),
     }
-    for name in ("compiler.py", "contract.py", "mutations.py", "snapshot.py", "harness_generator.py", "boundary_variants.py", "mechanisms.py"):
+    module_names = ["compiler.py", "contract.py", "mutations.py", "snapshot.py", "harness_generator.py", "boundary_variants.py", "mechanisms.py"]
+    if gen_id == "curated_mutation_v1":
+        module_names.append("curated_generator.py")
+    for name in module_names:
         files["generator/" + name] = Path(__file__).with_name(name).read_bytes()
-    files["generator.parameters.schema.json"] = canonical_bytes(MECHANISM_SCHEMA if mechanism_generator else PARAMETER_SCHEMA)
+    files["generator.parameters.schema.json"] = canonical_bytes(param_schema)
     files["scenario.schema.json"] = canonical_bytes(ScenarioSpec.model_json_schema())
     files["target_profile.schema.json"] = canonical_bytes(TargetProfile.model_json_schema())
     for uri in {f.uri for f in spec.fixtures} | {e["snapshot_uri"] for e in pattern["evidence"]}:
@@ -240,33 +285,7 @@ def compile_reviewed_spec(
 
     import yaml
     raw = yaml.safe_load(raw_bytes)
-
-    # Bind specific claims to supporting source references
-    atlas_snap = "data/sources/ATLAS-2026.10.yaml"
-    atlas_hash = digest(local_bytes(root, atlas_snap))
-    aiid_snap = "data/sources/aiid_incidents.json"
-    aiid_hash = digest(local_bytes(root, aiid_snap))
-
-    refs = raw.get("source_refs", [])
-
-    evidence = []
-    for ref in refs:
-        is_aiid = ref["record_id"].startswith("AIID")
-        bound_claims = [
-            f["claim_id"]
-            for f in raw.get("source_facts", [])
-            if f.get("source_ref") == ref["record_id"]
-        ]
-
-        evidence.append({
-            "record_id": ref["record_id"],
-            "revision": ref["revision"],
-            "locator": ref["locator"],
-            "claim_ids": bound_claims,
-            "snapshot_uri": aiid_snap if is_aiid else atlas_snap,
-            "sha256": aiid_hash if is_aiid else atlas_hash,
-        })
-
+    evidence = build_source_evidence(raw.get("source_refs", []), raw.get("source_facts", []), root)
     pattern = {"scenario": raw, "evidence": evidence}
     pkg_path = build_package(pattern, profile_data, root, output)
     spec = ScenarioSpec.model_validate(raw)

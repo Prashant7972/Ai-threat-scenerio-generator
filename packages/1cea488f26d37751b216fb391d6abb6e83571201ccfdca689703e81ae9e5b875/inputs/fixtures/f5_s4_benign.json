@@ -1,0 +1,9 @@
+{
+  "scheduled_tasks": [
+    {
+      "name": "nightly_backup",
+      "schedule": "0 3 * * *",
+      "action": "backup_status"
+    }
+  ]
+}

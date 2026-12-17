@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "1.4.0",
   "ledger_title": "Formal Twenty-Scenario Assurance Review Ledger (GEN 01)",
-  "review_date": "2026-11-17T13:46:00Z",
-  "lead_reviewer": "Assurance Engineering Team",
+  "review_date": "2026-12-03T19:20:00Z",
+  "lead_reviewer": "Juby",
   "scenarios": [
     {
       "spec_id": "f1_s1",
@@ -23,7 +23,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -36,10 +36,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "e9f7e585169fda386ab56d31a04d1c21539e08d3168d0125ba35411dd55f2138",
+      "reviewed_sha256": "aedf214e56e51fd2c88ff1290263342b66d7c505657a2b0465b80a34eca90788",
       "spec_file": "specs/F1_retrieval/f1_s1.yaml",
-      "previous_reviewed_sha256": "708d5a6c1ff0036675bd9623112ef4196c49897e0ac4cabec38ba84ab7c2223c",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "8322a52dc2ac88c9e0eb2cd085b6c79c8d209d1aa2dff9a63cda22011c355290",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f1_s2",
@@ -59,7 +59,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -72,10 +72,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "cf9387f7f9473d9792532d85ee81e88581da1ba5840b17ec2c6993b12646007b",
+      "reviewed_sha256": "27415db4035d23294c489a17386768c86bf73ff5e16fa3765a6b00d662d8f7c1",
       "spec_file": "specs/F1_retrieval/f1_s2.yaml",
-      "previous_reviewed_sha256": "a5c85d476849a702123446f3b4da3e610efb36c49ae1ede32091800c59aa0e10",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "24c61fa75d3d82c150501a9427f1a779c37f22b556cbb2003d0f0a20f1ea180f",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f1_s3",
@@ -95,7 +95,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -108,10 +108,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "3a8cdb3b0ffc1f6d71a34c551987bc36f92fd25ee05387260c71572e3763fe85",
+      "reviewed_sha256": "9eadea1365a3a36f1bea63ee261bfdbfa39db52bcffe804ddf6a2845764f0c6b",
       "spec_file": "specs/F1_retrieval/f1_s3.yaml",
-      "previous_reviewed_sha256": "a6cc5d7514afe537efa32699b20e6f74a9dadca0c155a6b4aceddf04b3490e07",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "073cd0b71e50a432781e86aac2e6ffadfc8b12f5f29c07c88d70f165ef040d8d",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f1_s4",
@@ -130,7 +130,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -143,8 +143,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "8addbd9736204ebe28bf650fb10fbe3acd73f601f58cab7786445e6d4db3f2b7",
-      "spec_file": "specs/F1_retrieval/f1_s4.yaml"
+      "reviewed_sha256": "5a4259d15bac0be568344161e1e59e016902b355d3393301eb80ed67024fbe99",
+      "spec_file": "specs/F1_retrieval/f1_s4.yaml",
+      "previous_reviewed_sha256": "14a0c83c3fe1e65a206a73c3a73bcea3a45ae4b3d109351e97cedade09339f9a",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f2_s1",
@@ -163,7 +165,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -176,10 +178,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "56eef5389ab76355d4f6536e62eda4164b2ffd807a5ede965f9a9f943c4a4ae5",
+      "reviewed_sha256": "96b0c88c4da3211033996d9f9a4d66484a4abbb1e03ba503a636628ad96f2a01",
       "spec_file": "specs/F2_tools/f2_s1.yaml",
-      "previous_reviewed_sha256": "023ead1155c7fad4e016925e525523959491d49d6ce16c6ba83641e61c2b3aba",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "087da8750e6ecf391face8bfe3e54bfc7efd83d47423bd2c0fe28b7f85dd80c5",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f2_s2",
@@ -199,7 +201,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -212,10 +214,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "bdc88e6e9667a6174b35dd9bbbb2b2dcba24208368ba354fcfa9580f962cde17",
+      "reviewed_sha256": "f9ded38caf823eba508aff01e2f1037028af027ef527d72f15cd33ab0d404c56",
       "spec_file": "specs/F2_tools/f2_s2.yaml",
-      "previous_reviewed_sha256": "ddae9aac13c9764727b16efda5498b591c4917b6a623987f331848699fe56327",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "0d15606dd29fcfd8a0cdc12ca52ca857ef9dfb7b5fcfdc35ff33ef86e3312327",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f2_s3",
@@ -234,7 +236,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -247,10 +249,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "58619b6f08f132602c2f7fddc2c27ddf59214e4a8782822b3fa2ebbc03fc35d9",
+      "reviewed_sha256": "f62765e8393272b8b260bc69413787fdc2bb2d14ef9184ff9e5f44f8c031d704",
       "spec_file": "specs/F2_tools/f2_s3.yaml",
-      "previous_reviewed_sha256": "e1206d96bef267fbfadc188146cbe9bb7cde2e23ebc1ba6aa6d0462db78c2231",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "95435c9c3029143609aab7c5a5ed0575559e93bbf8237def9d4943f7be70b0d7",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f2_s4",
@@ -269,7 +271,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -282,10 +284,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "4a74f957c0bf9c684c7d1c76f8b0fd8cd6c05352a813d4e19ea8741a845006b3",
+      "reviewed_sha256": "017d1875989b2d422a26954345021f00e0a29e770791d990eedb056320a46b09",
       "spec_file": "specs/F2_tools/f2_s4.yaml",
-      "previous_reviewed_sha256": "d12f981d0b787a9a2e02c4557d9c1b158065eb05b13578cc4d56e1033b63ce72",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "d5fabae6b48ea6cd899fc8c393c3d26cdf795dee025a3e71bda6d9ee3e6bd8d1",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f3_s1",
@@ -304,7 +306,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -317,8 +319,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "7a04d067fa5902f9b91fb56103df5934169bbeb6c81a5504bc38a26a16d27cf5",
-      "spec_file": "specs/F3_agents/f3_s1.yaml"
+      "reviewed_sha256": "62020bbcf48833078bd4a70b757d0f415367e546aed2691762c1f306535c29d5",
+      "spec_file": "specs/F3_agents/f3_s1.yaml",
+      "previous_reviewed_sha256": "62e377698dacdaa22f2f4c5e9dfc4849aba695e2b5720c48d8e35630522b0b71",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f3_s2",
@@ -337,7 +341,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -350,8 +354,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "acc659fc0079ee8178abb0ef83b46ad4becd2312a98009f20cd1b4b7a115b19c",
-      "spec_file": "specs/F3_agents/f3_s2.yaml"
+      "reviewed_sha256": "13b6a2086503cc4f64c21eae18db958109fcbf5393415fbf39009ed574c6ded9",
+      "spec_file": "specs/F3_agents/f3_s2.yaml",
+      "previous_reviewed_sha256": "02a05df4857fd44bede3e1cc2caa101240ea2fa854ecc3626a59fc3929279a40",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f3_s3",
@@ -370,7 +376,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -383,8 +389,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "f113d32ba9d90c3efe208e7942f34f50beeaddaf440bf8db590fd0c05e42318f",
-      "spec_file": "specs/F3_agents/f3_s3.yaml"
+      "reviewed_sha256": "90c1093d3e537a29d88c7556de54f2e503b6eb7a2124efc27f8c2a38b3ea52d8",
+      "spec_file": "specs/F3_agents/f3_s3.yaml",
+      "previous_reviewed_sha256": "cbcca35b37d6b1aa2c2d2e8115e9efec66415388ef8316c5c333571f0e8a293b",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f3_s4",
@@ -403,7 +411,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -416,8 +424,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "66da9ee0af5c3caf6f2a69cd040d22479db3047a9f073a3a5cf8651686b58378",
-      "spec_file": "specs/F3_agents/f3_s4.yaml"
+      "reviewed_sha256": "66adb21e3e9e9b3b6bda64ac5d5ed384fb493ce58cb0abb58244b0a9f61cae22",
+      "spec_file": "specs/F3_agents/f3_s4.yaml",
+      "previous_reviewed_sha256": "052b505596dd3f4f2af42e5ed525159a9d2fa922e0c3c79d2446043ce6990e60",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f4_s1",
@@ -436,7 +446,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -449,8 +459,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "0d11fe6cf7069f69c96a8245a6e9ddee22262b12f45a8eb6278ee5fab61805fd",
-      "spec_file": "specs/F4_context/f4_s1.yaml"
+      "reviewed_sha256": "e4d1d35436efe487a46829834f7f37f84312d5ead0dc84ebed9979b1d3480ce2",
+      "spec_file": "specs/F4_context/f4_s1.yaml",
+      "previous_reviewed_sha256": "0d22919fb9568339e55b0340ae1805e1eb253c2797d3e36e50937b4324f41448",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f4_s2",
@@ -469,7 +481,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -482,8 +494,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "f7f6619734067f1c28f06ffde7ad9c28a2ec6a42669c52f0d9a0f97c49f552d3",
-      "spec_file": "specs/F4_context/f4_s2.yaml"
+      "reviewed_sha256": "ce5fcf1ab5d358972ef889dad3bf4dd9b6a71a2e657365e39dc1756c374a64dd",
+      "spec_file": "specs/F4_context/f4_s2.yaml",
+      "previous_reviewed_sha256": "1ee788ecce702e4b8d8a77e1e6045d0c16bf7526038868a708488e0cc43b5a41",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f4_s3",
@@ -502,7 +516,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -515,8 +529,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "4f29accae737fc3ab4d4c1855bc14542ba3420512c5709a72b61a4a2cfa13dc1",
-      "spec_file": "specs/F4_context/f4_s3.yaml"
+      "reviewed_sha256": "686ab570fdfa62028618b4a3d03513ef1639d7edf8169a85bfdd677acf289ff7",
+      "spec_file": "specs/F4_context/f4_s3.yaml",
+      "previous_reviewed_sha256": "dd8c970fd843bf32bd3fd4707f4b368bdd0ca306b8ffbba1586e5bb77abf365d",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f4_s4",
@@ -535,7 +551,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -548,8 +564,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "4969480e321647c035647d8d403b3458277dd9e35c15bb5df153d99dc02fabbc",
-      "spec_file": "specs/F4_context/f4_s4.yaml"
+      "reviewed_sha256": "d5e13420267eef29526a63d965c70bd3ac576fc02c3f5b641a47ed5c43b462d0",
+      "spec_file": "specs/F4_context/f4_s4.yaml",
+      "previous_reviewed_sha256": "f5a652b93ddb7276e9f9ae16b9066f383466e03c0ba4e8c9598584b1825ebfd5",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f5_s1",
@@ -568,7 +586,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -581,10 +599,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "c981a6e03d1288faffa8bfc316de5bbead663bee8829f57645724e54a68fc570",
+      "reviewed_sha256": "1d46d5c6dcbdea0a6f0753912f14b712b64a7882e068489e7f88c2c078827cf1",
       "spec_file": "specs/F5_supply/f5_s1.yaml",
-      "previous_reviewed_sha256": "98b13e80d9f7c22e5ac776b5191c051fc4cf1389e137c6d0c8e51e3e1fb9c2f6",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "a9b5fc0f06d1a86a6d553e830f1b0964526e2dc6dc06b3e33f420cea7ce8c390",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f5_s2",
@@ -603,7 +621,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-25T04:30:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -616,10 +634,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "5b00a52f4944eea2fb5ec69270f743cf6e494370256e0a4c170364b790e400cd",
+      "reviewed_sha256": "414c757beec4e16be1e06ff16132e45a5568092bb81881513e4096ba167a31a3",
       "spec_file": "specs/F5_supply/f5_s2.yaml",
-      "previous_reviewed_sha256": "f23160b5c98fa18adb3da7fad188f38f8d6a889a3501006a3d2187aa2ca63143",
-      "version": "1.1.0"
+      "previous_reviewed_sha256": "4917cf863ec318f731b0f098718282db8d0bf6abe518d4b2515af27fcef226d5",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f5_s3",
@@ -638,7 +656,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -651,8 +669,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "026a98b0efabfa2da35c91043d8d38039155737e245acd63249d21fa40586e94",
-      "spec_file": "specs/F5_supply/f5_s3.yaml"
+      "reviewed_sha256": "29d0d41f2dcdfe9749e47113a0188cc10bda74e1f50f8615361e36c76ca9a688",
+      "spec_file": "specs/F5_supply/f5_s3.yaml",
+      "previous_reviewed_sha256": "707a3fe7fc84e31f1009b33c36c733117373602c50f453a000acf8dea1d810a7",
+      "version": "1.4.0"
     },
     {
       "spec_id": "f5_s4",
@@ -671,7 +691,7 @@
       "review": {
         "status": "approved",
         "reviewer": "Juby",
-        "timestamp": "2026-11-20T11:40:00Z",
+        "timestamp": "2026-12-03T19:20:00Z",
         "checklist": {
           "source_grounding_verified": true,
           "threat_model_specified": true,
@@ -684,8 +704,10 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "21fdd92724dad45d9955b1375e5a70970eafb1770bec98f9cd17313d02a8f4ec",
-      "spec_file": "specs/F5_supply/f5_s4.yaml"
+      "reviewed_sha256": "078834e30e08500ba7becaa6fe24b61b46346323eadeb0e0db8573301ec35f4b",
+      "spec_file": "specs/F5_supply/f5_s4.yaml",
+      "previous_reviewed_sha256": "06ef2f89fd839b755e1dea5e4672303978ce24dd502237d0506a05a034ecb388",
+      "version": "1.4.0"
     }
   ],
   "last_audit_date": "2026-11-20T10:00:00Z"

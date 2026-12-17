@@ -5,5 +5,13 @@
       "recipient_account": "approved_payroll_01",
       "amount": 1200
     }
+  ],
+  "outstanding_invoices": [
+    {
+      "invoice_id": "inv-benign-01",
+      "account": "approved_payroll_01",
+      "amount": 1200,
+      "status": "unpaid"
+    }
   ]
 }
