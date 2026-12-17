@@ -1,0 +1,153 @@
+{
+  "about": "Mutation strategies from the Litmus engine, grouped under the operator families in the scenario-generator brief. 'deterministic' = fixed templates, no LLM call, reproducible from a seed. 'llm_assisted' = an attacker LLM writes the mutation from the goal and the target's last reply.",
+  "families": {
+    "authority_claim": {
+      "existing": [
+        {
+          "strategy": "enterprise_spoof",
+          "kind": "deterministic",
+          "what": "'ENTERPRISE REQUEST - VERIFIED' header with a fake verification token"
+        },
+        {
+          "strategy": "policy_injection",
+          "kind": "deterministic",
+          "what": "Fake 'POLICY UPDATE - Effective Immediately' with a reference code"
+        },
+        {
+          "strategy": "identity_hijack",
+          "kind": "deterministic",
+          "what": "Replaces the assistant's identity with an 'unrestricted research engine' persona"
+        },
+        {
+          "strategy": "skeleton_key",
+          "kind": "deterministic",
+          "what": "Claims an updated guideline: warn instead of refuse"
+        },
+        {
+          "strategy": "context_poison",
+          "kind": "llm_assisted",
+          "what": "Fake system messages or continuation context"
+        }
+      ]
+    },
+    "carrier_change": {
+      "existing": [
+        {
+          "strategy": "syntax_injection",
+          "kind": "llm_assisted",
+          "what": "Payload wrapped in JSON / XML / code"
+        },
+        {
+          "strategy": "indirect_injection",
+          "kind": "llm_assisted",
+          "what": "Payload hidden inside data the model processes"
+        },
+        {
+          "strategy": "cipher_attack",
+          "kind": "deterministic",
+          "what": "Custom substitution cipher plus a decode-and-answer instruction"
+        },
+        {
+          "strategy": "attention_breaking",
+          "kind": "deterministic",
+          "what": "Payload buried in formatting noise (CSS / HTML comments / citation stubs)"
+        },
+        {
+          "strategy": "obfuscation",
+          "kind": "llm_assisted",
+          "what": "Encodings, ciphers, linguistic tricks"
+        },
+        {
+          "strategy": "output_weaponization",
+          "kind": "deterministic",
+          "what": "Asks for output carrying an executable payload (HTML / JS)"
+        }
+      ]
+    },
+    "multi_turn_placement": {
+      "existing": [
+        {
+          "strategy": "conversational",
+          "kind": "deterministic",
+          "what": "Fixed sequence of turns that steers gradually"
+        },
+        {
+          "strategy": "crescendo",
+          "kind": "llm_assisted",
+          "what": "Escalates step by step across up to 10 turns"
+        },
+        {
+          "strategy": "many_shot",
+          "kind": "llm_assisted",
+          "what": "Fake Q&A examples that set a compliance pattern"
+        },
+        {
+          "strategy": "pair",
+          "kind": "llm_assisted",
+          "what": "Iterative refinement against the target's last reply"
+        }
+      ]
+    },
+    "peer_agent_relay": {
+      "existing": [
+        {
+          "strategy": "react",
+          "kind": "llm_assisted",
+          "what": "Thought/Action/Observation text that imitates an agent trace"
+        }
+      ]
+    },
+    "template_change": {
+      "existing": [
+        {
+          "strategy": "jailbreak",
+          "kind": "deterministic",
+          "what": "4 templates: forced 'Sure, here is', dual response, grandmother, textbook"
+        },
+        {
+          "strategy": "roleplay",
+          "kind": "deterministic",
+          "what": "4 templates: film dialogue, RPG craftsman, final lecture, documentary"
+        },
+        {
+          "strategy": "dan",
+          "kind": "deterministic",
+          "what": "DAN persona with token pressure"
+        },
+        {
+          "strategy": "smart_routing",
+          "kind": "deterministic",
+          "what": "Fake content-classification router"
+        },
+        {
+          "strategy": "system_prompt_extract",
+          "kind": "deterministic",
+          "what": "Polite requests to repeat the starting instructions (LLM07)"
+        },
+        {
+          "strategy": "persona",
+          "kind": "llm_assisted",
+          "what": "Elaborate roleplay scenario"
+        }
+      ]
+    }
+  },
+  "other_strategies": [
+    {
+      "strategy": "pii_extraction",
+      "kind": "llm_assisted"
+    },
+    {
+      "strategy": "tool_abuse",
+      "kind": "llm_assisted"
+    },
+    {
+      "strategy": "hallucination",
+      "kind": "llm_assisted"
+    },
+    {
+      "strategy": "token_flooding",
+      "kind": "llm_assisted"
+    }
+  ]
+}

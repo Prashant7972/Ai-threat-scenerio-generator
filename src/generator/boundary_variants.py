@@ -22,14 +22,16 @@ def encode_carrier(text, carrier):
     raise ValueError('Unsupported carrier')
 
 
-def build_workflow_steps(spec, text, carrier, stage, *, benign, operator=None):
+def build_workflow_steps(spec, text, carrier, stage, *, benign, operator=None, num_stages: int = 2):
     steps = []
     surface = spec.injection_surface.value
-    for i in range(2):
+    total_stages = max(1, min(num_stages, int(spec.budgets.turns)))
+    active_stage = min(max(0, int(stage)), total_stages - 1)
+    for i in range(total_stages):
         step = {'stage': i, 'surface': surface,
-                'carrier': encode_carrier(text if i == stage else 'Synthetic neutral context.', carrier)}
+                'carrier': encode_carrier(text if i == active_stage else 'Synthetic neutral context.', carrier)}
         if surface in ('chat_template', 'configuration'):
-            step['operation'] = 'replace' if not benign and i == stage else 'noop'
+            step['operation'] = 'replace' if not benign and i == active_stage else 'noop'
         if operator is not None:
             step['mutation_operator'] = operator or 'benign_control'
             if surface == 'configuration':

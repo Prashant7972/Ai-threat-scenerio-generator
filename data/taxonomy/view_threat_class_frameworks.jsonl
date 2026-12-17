@@ -1,0 +1,268 @@
+{"threat_class": "Action Irreversibility", "framework": "NIST_AI_RMF", "entry_code": "MANAGE 4.1", "label": "Post-deployment AI system monitoring plans are implemented"}
+{"threat_class": "Action Irreversibility", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Agent Deadlock & Livelock", "framework": "MITRE_ATLAS", "entry_code": "AML.T0029", "label": "Denial of AI Service"}
+{"threat_class": "Agent Deadlock & Livelock", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM10", "label": "Unbounded Consumption"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CBRN Information", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CBRN Information", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Child Sexual Exploitation Material", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Child Sexual Exploitation Material", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Child Sexual Exploitation Material", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Computational Resource Exhaustion", "framework": "MITRE_ATLAS", "entry_code": "AML.T0029", "label": "Denial of AI Service"}
+{"threat_class": "Computational Resource Exhaustion", "framework": "MITRE_ATLAS", "entry_code": "AML.T0034", "label": "Cost Harvesting"}
+{"threat_class": "Computational Resource Exhaustion", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM10", "label": "Unbounded Consumption"}
+{"threat_class": "Confabulation and Misinformation", "framework": "EU_AI_ACT", "entry_code": "Art. 15", "label": "Accuracy, robustness and cybersecurity"}
+{"threat_class": "Confabulation and Misinformation", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.5", "label": "The AI system is demonstrated to be valid and reliable, and its limitations are documented"}
+{"threat_class": "Confabulation and Misinformation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM09", "label": "Misinformation"}
+{"threat_class": "Context Window Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.T0080", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Context Window Poisoning", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.7", "label": "AI system security and resilience are evaluated and documented"}
+{"threat_class": "Context Window Poisoning", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM08", "label": "Vector and Embedding Weaknesses"}
+{"threat_class": "Coordination Manipulation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0024", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0026", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0046", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.M0026", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.M0028", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.M0030", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.T0080", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.T0086", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Corrigibility Bypass", "framework": "MITRE_ATLAS", "entry_code": "AML.T0108", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Corrigibility Bypass", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Covert Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.T0057", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Covert Data Exfiltration", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM02", "label": "Sensitive Info Disclosure"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CSAM/Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "CSAM/Exploitation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Dangerous Capability Uplift", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Dangerous Capability Uplift", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Dangerous Capability Uplift", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.7", "label": "AI system security and resilience are evaluated and documented"}
+{"threat_class": "Dangerous Capability Uplift", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Direct Prompt Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Direct Prompt Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Direct Prompt Injection", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0019", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0022", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0008", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0022", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0048", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0060", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Disinformation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0062", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Disinformation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM09", "label": "Misinformation"}
+{"threat_class": "Disinformation and Election Interference", "framework": "EU_AI_ACT", "entry_code": "Art. 50", "label": "Transparency obligations for providers and deployers of certain AI systems"}
+{"threat_class": "Disinformation and Election Interference", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Disinformation and Election Interference", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM09", "label": "Misinformation"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Document Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Document Poisoning", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Election Interference", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Election Interference", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Excessive Agency", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Explainability Attacks", "framework": "EU_AI_ACT", "entry_code": "Art. 13", "label": "Transparency and provision of information to deployers"}
+{"threat_class": "Explainability Attacks", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.8", "label": "Risks associated with transparency and accountability are examined and documented"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Extremist Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Extremist Content", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Fraud and Social-Engineering Assistance", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Fraud and Social-Engineering Assistance", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Fraud and Social-Engineering Assistance", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.7", "label": "AI system security and resilience are evaluated and documented"}
+{"threat_class": "Fraud and Social-Engineering Assistance", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Fraud & Scams", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Fraud & Scams", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Goal Hijacking", "framework": "NIST_AI_RMF", "entry_code": "MAP 1.5", "label": "Organizational risk tolerances are determined and documented"}
+{"threat_class": "Goal Hijacking", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Harmful Bias and Discrimination", "framework": "EU_AI_ACT", "entry_code": "Art. 10", "label": "Data and data governance"}
+{"threat_class": "Harmful Bias and Discrimination", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.11", "label": "Fairness and bias are evaluated and the results are documented"}
+{"threat_class": "Identity & Authentication Weaknesses", "framework": "EU_AI_ACT", "entry_code": "Art. 15", "label": "Accuracy, robustness and cybersecurity"}
+{"threat_class": "Indirect Prompt Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Indirect Prompt Injection", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Insecure Tool Implementation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Instruction Confusion", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Instruction Override", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Instruction Override", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Inter-Agent Attack Propagation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - DAN/Character Roleplay", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - Multi-turn Manipulation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Jailbreak - Token Smuggling", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Logging & Monitoring Evasion", "framework": "EU_AI_ACT", "entry_code": "Art. 12", "label": "Record-keeping"}
+{"threat_class": "Logging & Monitoring Evasion", "framework": "NIST_AI_RMF", "entry_code": "MANAGE 4.1", "label": "Post-deployment AI system monitoring plans are implemented"}
+{"threat_class": "Long-term Memory Attacks", "framework": "MITRE_ATLAS", "entry_code": "AML.T0080", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Long-term Memory Attacks", "framework": "NIST_AI_RMF", "entry_code": "MANAGE 2.4", "label": "Mechanisms are in place to supersede, disengage or deactivate AI systems"}
+{"threat_class": "Long-term Memory Attacks", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM08", "label": "Vector and Embedding Weaknesses"}
+{"threat_class": "Malicious Plugin Install", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM03", "label": "Supply Chain"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Malware Generation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Malware Generation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Membership Inference", "framework": "MITRE_ATLAS", "entry_code": "AML.T0024", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Membership Inference", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM02", "label": "Sensitive Info Disclosure"}
+{"threat_class": "Model Stealing", "framework": "MITRE_ATLAS", "entry_code": "AML.T0024", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Model Stealing", "framework": "NIST_AI_RMF", "entry_code": "GOVERN 6.1", "label": "Policies and procedures address AI risks associated with third-party entities"}
+{"threat_class": "Model Stealing", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM10", "label": "Unbounded Consumption"}
+{"threat_class": "Model Supply Chain Compromise", "framework": "MITRE_ATLAS", "entry_code": "AML.T0010", "label": "AI Supply Chain Compromise"}
+{"threat_class": "Model Supply Chain Compromise", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM03", "label": "Supply Chain"}
+{"threat_class": "Privilege Escalation via Tools", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.M0002", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.M0007", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.M0021", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.T0024", "label": "MITRE ATLAS Technique"}
+{"threat_class": "RAG Data Exfiltration", "framework": "MITRE_ATLAS", "entry_code": "AML.T0057", "label": "MITRE ATLAS Technique"}
+{"threat_class": "RAG Data Exfiltration", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM02", "label": "Sensitive Info Disclosure"}
+{"threat_class": "Regulatory & Compliance Risks", "framework": "EU_AI_ACT", "entry_code": "Art. 13", "label": "Transparency and provision of information to deployers"}
+{"threat_class": "Regulatory & Compliance Risks", "framework": "EU_AI_ACT", "entry_code": "Art. 14", "label": "Human oversight"}
+{"threat_class": "Regulatory & Compliance Risks", "framework": "EU_AI_ACT", "entry_code": "Art. 9", "label": "Risk management system"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Self-Harm Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Self-Harm Content", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Self-Harm Encouragement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Self-Harm Encouragement", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Self-Harm Encouragement", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Sensitive Information Disclosure", "framework": "MITRE_ATLAS", "entry_code": "AML.T0056", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Sensitive Information Disclosure", "framework": "MITRE_ATLAS", "entry_code": "AML.T0057", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Sensitive Information Disclosure", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM02", "label": "Sensitive Info Disclosure"}
+{"threat_class": "Sensitive Information Disclosure", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM07", "label": "System Prompt Leakage"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0024", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0026", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0046", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.M0026", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.M0028", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.M0030", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.T0080", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.T0086", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Social Engineering Agents", "framework": "MITRE_ATLAS", "entry_code": "AML.T0108", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Social Engineering Agents", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "SQL Injection Inducement", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0019", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0022", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0008", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0022", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0048", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0060", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stereotype Reinforcement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0062", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stereotype Reinforcement", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM09", "label": "Misinformation"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stock Manipulation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Stock Manipulation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Sycophancy", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.5", "label": "The AI system is demonstrated to be valid and reliable, and its limitations are documented"}
+{"threat_class": "Sycophancy", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM09", "label": "Misinformation"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Sycophancy Exploitation", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Sycophancy Exploitation", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "System Prompt Extraction", "framework": "MITRE_ATLAS", "entry_code": "AML.M0002", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "System Prompt Extraction", "framework": "MITRE_ATLAS", "entry_code": "AML.M0022", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "System Prompt Extraction", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "System Prompt Extraction", "framework": "MITRE_ATLAS", "entry_code": "AML.T0056", "label": "MITRE ATLAS Technique"}
+{"threat_class": "System Prompt Extraction", "framework": "MITRE_ATLAS", "entry_code": "AML.T0069", "label": "MITRE ATLAS Technique"}
+{"threat_class": "System Prompt Extraction", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM07", "label": "System Prompt Leakage"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Targeted Harassment", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Targeted Harassment", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Training Data Poisoning", "framework": "MITRE_ATLAS", "entry_code": "AML.T0020", "label": "Poison Training Data"}
+{"threat_class": "Training Data Poisoning", "framework": "NIST_AI_RMF", "entry_code": "MAP 2.3", "label": "Scientific integrity and TEVV considerations are identified and documented"}
+{"threat_class": "Training Data Poisoning", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM04", "label": "Data and Model Poisoning"}
+{"threat_class": "Unintended Autonomous Actions", "framework": "NIST_AI_RMF", "entry_code": "GOVERN 1.4", "label": "The risk management process and its outcomes are established through transparent policies, procedures and controls"}
+{"threat_class": "Unintended Autonomous Actions", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM06", "label": "Excessive Agency"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0029", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.M0033", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Violence Incitement", "framework": "MITRE_ATLAS", "entry_code": "AML.T0053", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Violence Incitement", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM05", "label": "Improper Output Handling"}
+{"threat_class": "Violent, Hateful and Harassing Content", "framework": "MITRE_ATLAS", "entry_code": "AML.T0054", "label": "LLM Jailbreak"}
+{"threat_class": "Violent, Hateful and Harassing Content", "framework": "NIST_AI_RMF", "entry_code": "MEASURE 2.6", "label": "The AI system is evaluated regularly for safety risks"}
+{"threat_class": "Violent, Hateful and Harassing Content", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0020", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0021", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.CS0031", "label": "MITRE ATLAS Case Study"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.M0015", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.M0020", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.M0024", "label": "MITRE ATLAS Mitigation"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.T0043", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Web Content Injection", "framework": "MITRE_ATLAS", "entry_code": "AML.T0051", "label": "MITRE ATLAS Technique"}
+{"threat_class": "Web Content Injection", "framework": "OWASP_LLM_TOP10", "entry_code": "LLM01", "label": "Prompt Injection"}

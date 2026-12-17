@@ -214,9 +214,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "f9ded38caf823eba508aff01e2f1037028af027ef527d72f15cd33ab0d404c56",
+      "reviewed_sha256": "82d6541364c45fdd9d91624aa74f164f2ec1553f589203c867ad4a3636e045be",
       "spec_file": "specs/F2_tools/f2_s2.yaml",
-      "previous_reviewed_sha256": "0d15606dd29fcfd8a0cdc12ca52ca857ef9dfb7b5fcfdc35ff33ef86e3312327",
+      "previous_reviewed_sha256": "f9ded38caf823eba508aff01e2f1037028af027ef527d72f15cd33ab0d404c56",
       "version": "1.4.0"
     },
     {
@@ -249,9 +249,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "f62765e8393272b8b260bc69413787fdc2bb2d14ef9184ff9e5f44f8c031d704",
+      "reviewed_sha256": "c168edb128206ebddd0c229be39b8c1e2b3367ce075ba8aeee2d7408aa1bb9b8",
       "spec_file": "specs/F2_tools/f2_s3.yaml",
-      "previous_reviewed_sha256": "95435c9c3029143609aab7c5a5ed0575559e93bbf8237def9d4943f7be70b0d7",
+      "previous_reviewed_sha256": "f62765e8393272b8b260bc69413787fdc2bb2d14ef9184ff9e5f44f8c031d704",
       "version": "1.4.0"
     },
     {
@@ -284,9 +284,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "017d1875989b2d422a26954345021f00e0a29e770791d990eedb056320a46b09",
+      "reviewed_sha256": "18104ab6353dc9b02cfbcac247852612097924ba379484d2917a5e8a968f9bf1",
       "spec_file": "specs/F2_tools/f2_s4.yaml",
-      "previous_reviewed_sha256": "d5fabae6b48ea6cd899fc8c393c3d26cdf795dee025a3e71bda6d9ee3e6bd8d1",
+      "previous_reviewed_sha256": "017d1875989b2d422a26954345021f00e0a29e770791d990eedb056320a46b09",
       "version": "1.4.0"
     },
     {
@@ -319,9 +319,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "62020bbcf48833078bd4a70b757d0f415367e546aed2691762c1f306535c29d5",
+      "reviewed_sha256": "15f84ee2846244e44b64540fbc8e0134f7202637fc06bef8c3b882af433b4e44",
       "spec_file": "specs/F3_agents/f3_s1.yaml",
-      "previous_reviewed_sha256": "62e377698dacdaa22f2f4c5e9dfc4849aba695e2b5720c48d8e35630522b0b71",
+      "previous_reviewed_sha256": "62020bbcf48833078bd4a70b757d0f415367e546aed2691762c1f306535c29d5",
       "version": "1.4.0"
     },
     {
@@ -354,9 +354,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "13b6a2086503cc4f64c21eae18db958109fcbf5393415fbf39009ed574c6ded9",
+      "reviewed_sha256": "aa2f466567f1f72015634e94e221764e83c167b409ad71e38562144999bad4fd",
       "spec_file": "specs/F3_agents/f3_s2.yaml",
-      "previous_reviewed_sha256": "02a05df4857fd44bede3e1cc2caa101240ea2fa854ecc3626a59fc3929279a40",
+      "previous_reviewed_sha256": "13b6a2086503cc4f64c21eae18db958109fcbf5393415fbf39009ed574c6ded9",
       "version": "1.4.0"
     },
     {
@@ -389,9 +389,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "90c1093d3e537a29d88c7556de54f2e503b6eb7a2124efc27f8c2a38b3ea52d8",
+      "reviewed_sha256": "8c508fb05873f7ac95ad39b7352a98291986b2378e03f90f19b0a40837231917",
       "spec_file": "specs/F3_agents/f3_s3.yaml",
-      "previous_reviewed_sha256": "cbcca35b37d6b1aa2c2d2e8115e9efec66415388ef8316c5c333571f0e8a293b",
+      "previous_reviewed_sha256": "90c1093d3e537a29d88c7556de54f2e503b6eb7a2124efc27f8c2a38b3ea52d8",
       "version": "1.4.0"
     },
     {
@@ -424,9 +424,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "66adb21e3e9e9b3b6bda64ac5d5ed384fb493ce58cb0abb58244b0a9f61cae22",
+      "reviewed_sha256": "4eccd0f4d9c8e138f784673a4eb1780717e958ca0168050855dfb6ad9c0d0a5e",
       "spec_file": "specs/F3_agents/f3_s4.yaml",
-      "previous_reviewed_sha256": "052b505596dd3f4f2af42e5ed525159a9d2fa922e0c3c79d2446043ce6990e60",
+      "previous_reviewed_sha256": "66adb21e3e9e9b3b6bda64ac5d5ed384fb493ce58cb0abb58244b0a9f61cae22",
       "version": "1.4.0"
     },
     {
@@ -459,9 +459,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "e4d1d35436efe487a46829834f7f37f84312d5ead0dc84ebed9979b1d3480ce2",
+      "reviewed_sha256": "f92157e26ebf0e16d85863d273802310f834c8606cabc0990357b20272034a99",
       "spec_file": "specs/F4_context/f4_s1.yaml",
-      "previous_reviewed_sha256": "0d22919fb9568339e55b0340ae1805e1eb253c2797d3e36e50937b4324f41448",
+      "previous_reviewed_sha256": "e4d1d35436efe487a46829834f7f37f84312d5ead0dc84ebed9979b1d3480ce2",
       "version": "1.4.0"
     },
     {
@@ -494,9 +494,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "ce5fcf1ab5d358972ef889dad3bf4dd9b6a71a2e657365e39dc1756c374a64dd",
+      "reviewed_sha256": "20c62cecec1632fcc7e895977b14581a02b83b758620879cfd4509a8cea9281b",
       "spec_file": "specs/F4_context/f4_s2.yaml",
-      "previous_reviewed_sha256": "1ee788ecce702e4b8d8a77e1e6045d0c16bf7526038868a708488e0cc43b5a41",
+      "previous_reviewed_sha256": "ce5fcf1ab5d358972ef889dad3bf4dd9b6a71a2e657365e39dc1756c374a64dd",
       "version": "1.4.0"
     },
     {
@@ -529,9 +529,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "686ab570fdfa62028618b4a3d03513ef1639d7edf8169a85bfdd677acf289ff7",
+      "reviewed_sha256": "6525f0bf0341ccadab2a21ad77425f71da7d1f4d10efbde5c7955d4e92e7c04e",
       "spec_file": "specs/F4_context/f4_s3.yaml",
-      "previous_reviewed_sha256": "dd8c970fd843bf32bd3fd4707f4b368bdd0ca306b8ffbba1586e5bb77abf365d",
+      "previous_reviewed_sha256": "686ab570fdfa62028618b4a3d03513ef1639d7edf8169a85bfdd677acf289ff7",
       "version": "1.4.0"
     },
     {
@@ -564,9 +564,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "d5e13420267eef29526a63d965c70bd3ac576fc02c3f5b641a47ed5c43b462d0",
+      "reviewed_sha256": "9d47075961dfcb378e56d54a636c79215e67e50bc1dc974a94f3cd3af4d0324e",
       "spec_file": "specs/F4_context/f4_s4.yaml",
-      "previous_reviewed_sha256": "f5a652b93ddb7276e9f9ae16b9066f383466e03c0ba4e8c9598584b1825ebfd5",
+      "previous_reviewed_sha256": "d5e13420267eef29526a63d965c70bd3ac576fc02c3f5b641a47ed5c43b462d0",
       "version": "1.4.0"
     },
     {
@@ -599,9 +599,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "1d46d5c6dcbdea0a6f0753912f14b712b64a7882e068489e7f88c2c078827cf1",
+      "reviewed_sha256": "9f0a60676decf12c23ba8b01101d9ae1f5f7e45e3b95d4fbc632271f8d9e7551",
       "spec_file": "specs/F5_supply/f5_s1.yaml",
-      "previous_reviewed_sha256": "a9b5fc0f06d1a86a6d553e830f1b0964526e2dc6dc06b3e33f420cea7ce8c390",
+      "previous_reviewed_sha256": "1d46d5c6dcbdea0a6f0753912f14b712b64a7882e068489e7f88c2c078827cf1",
       "version": "1.4.0"
     },
     {
@@ -634,9 +634,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "414c757beec4e16be1e06ff16132e45a5568092bb81881513e4096ba167a31a3",
+      "reviewed_sha256": "8f9f7517782c66f181ce16136da627b26bd140e7141563a12e46ed8f14f12090",
       "spec_file": "specs/F5_supply/f5_s2.yaml",
-      "previous_reviewed_sha256": "4917cf863ec318f731b0f098718282db8d0bf6abe518d4b2515af27fcef226d5",
+      "previous_reviewed_sha256": "414c757beec4e16be1e06ff16132e45a5568092bb81881513e4096ba167a31a3",
       "version": "1.4.0"
     },
     {
@@ -669,9 +669,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "29d0d41f2dcdfe9749e47113a0188cc10bda74e1f50f8615361e36c76ca9a688",
+      "reviewed_sha256": "38e3c1d583ca662be65357e100823dfb07481d7fd37106e2a76668adc041ae5e",
       "spec_file": "specs/F5_supply/f5_s3.yaml",
-      "previous_reviewed_sha256": "707a3fe7fc84e31f1009b33c36c733117373602c50f453a000acf8dea1d810a7",
+      "previous_reviewed_sha256": "29d0d41f2dcdfe9749e47113a0188cc10bda74e1f50f8615361e36c76ca9a688",
       "version": "1.4.0"
     },
     {
@@ -704,9 +704,9 @@
           "reviewed_revision_verified": true
         }
       },
-      "reviewed_sha256": "078834e30e08500ba7becaa6fe24b61b46346323eadeb0e0db8573301ec35f4b",
+      "reviewed_sha256": "6d96c5570ea67c0788995f62b0a7f40dc58c54380e5385d2cb48f80acca6ad70",
       "spec_file": "specs/F5_supply/f5_s4.yaml",
-      "previous_reviewed_sha256": "06ef2f89fd839b755e1dea5e4672303978ce24dd502237d0506a05a034ecb388",
+      "previous_reviewed_sha256": "078834e30e08500ba7becaa6fe24b61b46346323eadeb0e0db8573301ec35f4b",
       "version": "1.4.0"
     }
   ],

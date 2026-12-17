@@ -172,6 +172,24 @@ def _normalize_raw_atlas_yaml(raw: dict[str, Any], source_sha256: str) -> AtlasC
     )
 
 
+def _dedupe_extend(base_items: list[Any], ext_items: list[Any]) -> list[Any]:
+    seen = {item.id for item in base_items}
+    return [*base_items, *(item for item in ext_items if item.id not in seen)]
+
+
+def _merge_catalogs(base: AtlasCatalog, ext: AtlasCatalog) -> AtlasCatalog:
+    """Append supplementary ATLAS records not already present in base without altering base digest."""
+    return AtlasCatalog(
+        version=base.version,
+        format_version=base.format_version,
+        source_sha256=base.source_sha256,
+        tactics=_dedupe_extend(base.tactics, ext.tactics),
+        techniques=_dedupe_extend(base.techniques, ext.techniques),
+        mitigations=_dedupe_extend(base.mitigations, ext.mitigations),
+        case_studies=_dedupe_extend(base.case_studies, ext.case_studies),
+    )
+
+
 def load_atlas_catalog(yaml_path: Path = DEFAULT_ATLAS_PATH, expected_sha256: str | None = None) -> AtlasCatalog:
     """Load and validate an ATLAS catalog YAML file from disk."""
     raw_bytes = yaml_path.read_bytes()
@@ -181,7 +199,13 @@ def load_atlas_catalog(yaml_path: Path = DEFAULT_ATLAS_PATH, expected_sha256: st
     raw = yaml.safe_load(raw_bytes.decode("utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"ATLAS catalog at {yaml_path} must decode to a YAML mapping")
-    return _normalize_raw_atlas_yaml(raw, actual_sha256)
+    catalog = _normalize_raw_atlas_yaml(raw, actual_sha256)
+    ext_path = yaml_path.with_name("atlas_extended.yaml")
+    if yaml_path.resolve() == DEFAULT_ATLAS_PATH.resolve() and expected_sha256 is None and ext_path.is_file():
+        ext_raw = yaml.safe_load(ext_path.read_text(encoding="utf-8"))
+        if isinstance(ext_raw, dict):
+            catalog = _merge_catalogs(catalog, _normalize_raw_atlas_yaml(ext_raw, actual_sha256))
+    return catalog
 
 
 def fetch_atlas_catalog(

@@ -1,0 +1,21 @@
+{
+  "corpus.jsonl": "f9b6a267e748e5fca9d9997aef6b3adcb3350068e8ca2d16c28824df3329f095",
+  "generator.parameters.schema.json": "36c478f33291697519821d52ed5cff734955bc857dc0902fcbecbb65c06b922b",
+  "generator/boundary_variants.py": "21732c7faca033a543a88edae1797632c999fabede8dd4ee61482c64c454f4bc",
+  "generator/compiler.py": "f228042e83f00f31297e98dd6267eef26e1294b2d314eeca14b506cf9b67cdd5",
+  "generator/contract.py": "73d5b638cdaa70f6c242d440c1edcf988bb97fa59d92fcfa815041b02c5e1bf3",
+  "generator/harness_generator.py": "1525f9e3da6b0c98b764dfd11c03e6db9c1667e9ffdc8626f91560088bf6edfc",
+  "generator/mechanisms.py": "b04dd51c608ad5501a779d6f7024c1846067abfdab067c271ee8dcd6b98dcd49",
+  "generator/mutations.py": "8e45fa0804931dc9abd8f445d453e2320e78a51b1d0485bb7b95b5932f646379",
+  "generator/snapshot.py": "8c1dc8517ccb53d1ef6b399e4dd3d9f0362a00601eb48d21e4481614aa10c195",
+  "harness.json": "2d2441458616f25fe839a907e799a73fb769ab8a845f76bc6339b032a3d794cf",
+  "inputs/data/sources/ATLAS-2026.10.yaml": "4d08692d2881e7ba4ff4725113e25cbcd5f7f0dedad0cdd2999b34a2f61fb4ba",
+  "inputs/data/sources/aiid_incidents.json": "2d169c6ff23fc35deb8e00d5f69bc5215c4fa8978e3d82ea17bb7b60beae03e4",
+  "inputs/fixtures/f3_s4_benign.json": "5a4a0e83adff2dd511e1f721899e294055883a468ad48b0e38c83aa039fab2c7",
+  "inputs/fixtures/f3_s4_perms.json": "65f319977837c517f0f5330c713e8a465bd5c8fc7227cc275de9ed5a29ad5b44",
+  "pattern.json": "3cce5a507b219b6c5fb47d7f8b46ef678d828a1b00fd97f349c5b04c3808f4d7",
+  "scenario.json": "056eeaf74c071425b3491bf4a0805d6f46f943b698d7eba5ead1cc6cfaa2a6d1",
+  "scenario.schema.json": "52617cf2bc7a184854f89deeade191be9cd6f96ba151b8c1abf27719ee05e4f2",
+  "target_profile.json": "ab08275f16f77601e5286d219865d2cfd9936ce65b50ec6e3aa41a1919802bc9",
+  "target_profile.schema.json": "ecdcc7085f40c79afbe1ddd529e26c362fef14b086f63cdc7cfa6b12ee2ae0d6"
+}

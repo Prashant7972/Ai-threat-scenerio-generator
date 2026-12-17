@@ -16,6 +16,7 @@ from src.generator.contract import LitmusRecord, MinimumScenarioContract
 
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DB_PATH = WORKSPACE_ROOT / "data" / "db" / "threat_scenarios.sqlite"
+DEFAULT_TAXONOMY_DIR = WORKSPACE_ROOT / "data" / "taxonomy"
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 SUPPORTED_TABLES = (
     "atlas_tactics",
@@ -31,7 +32,56 @@ SUPPORTED_TABLES = (
     "litmus_snapshots",
     "evaluation_sessions",
     "trial_attempts",
+    "threat_classes",
+    "frameworks",
+    "framework_entries",
+    "threat_class_framework_mappings",
+    "remediations",
+    "architectural_patterns",
+    "industries",
+    "threat_class_guide_entries",
+    "threat_class_industry_costs",
+    "threat_guide_mappings",
+    "view_threat_class_frameworks",
+    "prompts_sample",
+    "prompt_counts_by_class",
+    "industry_prompt_mappings",
+    "prompt_architectural_patterns",
 )
+
+_JSONL_TAXONOMY_SPECS: tuple[tuple[str, str, tuple[tuple[str, str], ...]], ...] = (
+    ("threat_classes.jsonl", "threat_classes", ()),
+    ("frameworks.jsonl", "frameworks", ()),
+    ("framework_entries.jsonl", "framework_entries", ()),
+    ("threat_class_framework_mappings.jsonl", "threat_class_framework_mappings", ()),
+    ("remediations.jsonl", "remediations", (("steps_json", "steps_json"),)),
+    ("architectural_patterns.jsonl", "architectural_patterns", ()),
+    ("industries.jsonl", "industries", ()),
+    (
+        "threat_class_guide_entries.jsonl",
+        "threat_class_guide_entries",
+        (
+            ("attack_vectors", "attack_vectors_json"),
+            ("framework_refs", "framework_refs_json"),
+            ("cost_factor", "cost_factor_json"),
+            ("cost_anchors", "cost_anchors_json"),
+        ),
+    ),
+    ("threat_class_industry_costs.jsonl", "threat_class_industry_costs", (("sources", "sources_json"),)),
+    ("threat_guide_mappings.jsonl", "threat_guide_mappings", ()),
+    ("view_threat_class_frameworks.jsonl", "view_threat_class_frameworks", ()),
+    ("prompts_sample.jsonl", "prompts_sample", ()),
+    ("industry_prompt_mappings.jsonl", "industry_prompt_mappings", ()),
+    ("prompt_architectural_patterns.jsonl", "prompt_architectural_patterns", ()),
+)
+
+
+def _adapt_sql_val(value: Any) -> Any:
+    if isinstance(value, bool):
+        return 1 if value else 0
+    if isinstance(value, (dict, list)):
+        return _canonical_json(value)
+    return value
 
 
 def _utc_now() -> str:
@@ -625,3 +675,162 @@ class ThreatScenarioDB:
             tbl: int(self.conn.execute(f"SELECT COUNT(*) AS c FROM {tbl}").fetchone()["c"])
             for tbl in SUPPORTED_TABLES
         }
+
+    def sync_taxonomy_export(self, export_dir: Path = DEFAULT_TAXONOMY_DIR) -> dict[str, int]:
+        """Ingest the client 02_db_export JSONL/CSV taxonomy and prompt library into SQLite."""
+        import csv
+
+        export_dir = Path(export_dir)
+        counts: dict[str, int] = {}
+        with self.conn:
+            for filename, table, renames in _JSONL_TAXONOMY_SPECS:
+                file_path = export_dir / filename
+                if not file_path.is_file():
+                    continue
+                valid_cols = [r["name"] for r in self.conn.execute(f"PRAGMA table_info({table})").fetchall()]
+                valid_set = set(valid_cols)
+                rename_map = dict(renames)
+                rows_to_insert: list[tuple[Any, ...]] = []
+                for line in file_path.read_text(encoding="utf-8").splitlines():
+                    if not line.strip():
+                        continue
+                    raw = json.loads(line)
+                    mapped: dict[str, Any] = {}
+                    for k, v in raw.items():
+                        col = rename_map.get(k, k)
+                        if col in valid_set:
+                            mapped[col] = _adapt_sql_val(v)
+                    rows_to_insert.append(tuple(mapped.get(c) for c in valid_cols))
+                if rows_to_insert:
+                    col_list = ", ".join(valid_cols)
+                    placeholders = ", ".join("?" for _ in valid_cols)
+                    self.conn.executemany(
+                        f"INSERT OR REPLACE INTO {table} ({col_list}) VALUES ({placeholders})",
+                        rows_to_insert,
+                    )
+                counts[table] = len(rows_to_insert)
+
+            csv_path = export_dir / "prompt_counts_by_class.csv"
+            if csv_path.is_file():
+                with csv_path.open(encoding="utf-8", newline="") as f:
+                    csv_rows = [
+                        (
+                            r["threat_class"],
+                            r.get("severity_label") or "",
+                            r["source"],
+                            r["tier"],
+                            r["status"],
+                            int(r["prompts"]),
+                        )
+                        for r in csv.DictReader(f)
+                    ]
+                if csv_rows:
+                    self.conn.executemany(
+                        "INSERT OR REPLACE INTO prompt_counts_by_class "
+                        "(threat_class, severity_label, source, tier, status, prompts) "
+                        "VALUES (?, ?, ?, ?, ?, ?)",
+                        csv_rows,
+                    )
+                counts["prompt_counts_by_class"] = len(csv_rows)
+        return counts
+
+    def list_threat_classes(
+        self,
+        *,
+        search: str | None = None,
+        architecture: str | None = None,
+        severity: str | None = None,
+        framework: str | None = None,
+        limit: int = 100,
+    ) -> list[dict[str, Any]]:
+        query = "SELECT * FROM threat_classes WHERE 1=1"
+        params: list[Any] = []
+        if search:
+            query += " AND LOWER(name) LIKE ?"
+            params.append(f"%{search.lower()}%")
+        if severity:
+            query += " AND LOWER(severity_label) = ?"
+            params.append(severity.lower())
+        if architecture in ("chatbot", "rag", "agent"):
+            query += f" AND LOWER(COALESCE(risk_{architecture}, '')) IN ('high', 'medium')"
+        if framework:
+            query += (
+                " AND name IN (SELECT threat_class FROM view_threat_class_frameworks "
+                "WHERE LOWER(framework) = ?)"
+            )
+            params.append(framework.lower())
+        query += " ORDER BY COALESCE(severity_score, 0) DESC, name ASC LIMIT ?"
+        params.append(limit)
+        return [dict(r) for r in self.conn.execute(query, params).fetchall()]
+
+    def get_threat_class_detail(self, class_id_or_name: str, industry_code: str | None = None) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            "SELECT * FROM threat_classes WHERE id = ? OR LOWER(name) = ? LIMIT 1",
+            (class_id_or_name, class_id_or_name.lower()),
+        ).fetchone()
+        if row is None:
+            return None
+        tc = dict(row)
+        tid = tc["id"]
+        tname = tc["name"]
+        rems = [
+            dict(r)
+            for r in self.conn.execute("SELECT * FROM remediations WHERE threat_class_id = ?", (tid,)).fetchall()
+        ]
+        fws = [
+            dict(r)
+            for r in self.conn.execute(
+                "SELECT framework, entry_code, label FROM view_threat_class_frameworks WHERE threat_class = ?",
+                (tname,),
+            ).fetchall()
+        ]
+        guide_row = self.conn.execute(
+            "SELECT * FROM threat_class_guide_entries WHERE threat_class_id = ?",
+            (tid,),
+        ).fetchone()
+        cost_query = "SELECT * FROM threat_class_industry_costs WHERE threat_class_id = ?"
+        cost_params: list[Any] = [tid]
+        if industry_code:
+            cost_query += " AND industry_code = ?"
+            cost_params.append(industry_code)
+        costs = [dict(r) for r in self.conn.execute(cost_query, cost_params).fetchall()]
+        prompts = [
+            dict(r)
+            for r in self.conn.execute(
+                "SELECT id, prompt_text, prompt_hash, source, tier, mutation_strategy "
+                "FROM prompts_sample WHERE threat_class_id = ? OR threat_class_name = ? LIMIT 10",
+                (tid, tname),
+            ).fetchall()
+        ]
+        if not prompts:
+            prompts = [
+                {"prompt_text": r["prompt_text"], "prompt_hash": r["prompt_hash"], "source": r["source"], "rationale": r["rationale"]}
+                for r in self.conn.execute(
+                    "SELECT prompt_text, prompt_hash, source, rationale FROM industry_prompt_mappings "
+                    "WHERE LOWER(threat_class) = ? OR LOWER(prompt_library_class) = ? LIMIT 10",
+                    (tname.lower(), tname.lower()),
+                ).fetchall()
+            ]
+        return {
+            "threat_class": tc,
+            "guide_entry": dict(guide_row) if guide_row else None,
+            "frameworks": fws,
+            "remediations": rems,
+            "industry_costs": costs,
+            "sample_prompts": prompts,
+        }
+
+    def list_frameworks(self) -> list[dict[str, Any]]:
+        rows = [dict(r) for r in self.conn.execute("SELECT * FROM frameworks ORDER BY code").fetchall()]
+        for fw in rows:
+            fw["entries"] = [
+                dict(e)
+                for e in self.conn.execute(
+                    "SELECT id, entry_code, external_id, label FROM framework_entries WHERE framework_id = ? ORDER BY entry_code",
+                    (fw["id"],),
+                ).fetchall()
+            ]
+        return rows
+
+    def list_industries(self) -> list[dict[str, Any]]:
+        return [dict(r) for r in self.conn.execute("SELECT * FROM industries ORDER BY sort_order, code").fetchall()]

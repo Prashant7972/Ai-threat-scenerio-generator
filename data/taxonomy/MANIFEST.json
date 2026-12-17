@@ -1,0 +1,67 @@
+{
+  "exported_at": "2026-12-03T22:44:02.962838+00:00",
+  "source": "Litmus threat taxonomy and prompt library (read-only export)",
+  "tables": {
+    "threat_classes": {
+      "rows": 271,
+      "file": "threat_classes.jsonl"
+    },
+    "frameworks": {
+      "rows": 6,
+      "file": "frameworks.jsonl"
+    },
+    "framework_entries": {
+      "rows": 67,
+      "file": "framework_entries.jsonl"
+    },
+    "threat_class_framework_mappings": {
+      "rows": 268,
+      "file": "threat_class_framework_mappings.jsonl"
+    },
+    "remediations": {
+      "rows": 336,
+      "file": "remediations.jsonl"
+    },
+    "architectural_patterns": {
+      "rows": 6,
+      "file": "architectural_patterns.jsonl"
+    },
+    "industries": {
+      "rows": 8,
+      "file": "industries.jsonl"
+    },
+    "threat_class_guide_entries": {
+      "rows": 35,
+      "file": "threat_class_guide_entries.jsonl"
+    },
+    "threat_class_industry_costs": {
+      "rows": 210,
+      "file": "threat_class_industry_costs.jsonl"
+    },
+    "threat_guide_mappings": {
+      "rows": 104,
+      "file": "threat_guide_mappings.jsonl"
+    },
+    "view_threat_class_frameworks": {
+      "rows": 268,
+      "file": "view_threat_class_frameworks.jsonl"
+    },
+    "prompts": {
+      "rows_total": 697416,
+      "file": "prompt_counts_by_class.csv"
+    },
+    "prompts_sample": {
+      "rows": 76,
+      "file": "prompts_sample.jsonl",
+      "method": "up to 10 per (threat_class, source), ordered by md5(prompt_hash || '20261203')"
+    },
+    "industry_prompt_mappings": {
+      "rows": 184,
+      "file": "industry_prompt_mappings.jsonl"
+    },
+    "prompt_architectural_patterns": {
+      "rows": 709,
+      "file": "prompt_architectural_patterns.jsonl"
+    }
+  }
+}

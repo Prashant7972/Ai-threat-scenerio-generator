@@ -6,3 +6,4 @@ venv/
 .venv/
 reports/runs/
 reports/api_runs/
+reports/live_verification/

@@ -22,7 +22,7 @@ Standalone threat-scenario generator and sandbox evaluation pipeline. Accepts sc
 2. **Validate:** Reject missing/unapproved inputs, mismatched fixture hashes, or disallowed operators before running.
 3. **Generate:** Apply curated mutation operators (`curated_mutation_v1` / `reviewed_mechanism_v1`) producing 12 attacks, 6 benign controls, and reviewed harnesses.
 4. **Label & Store:** Tag variant keys and SHA-256 `content_hash`, cache by `(seed, contract_sha256)`, and store in SQLite ([threat_scenarios.sqlite](data/db/threat_scenarios.sqlite)) with SQL dump ([threat_scenarios_dump.sql](data/db/threat_scenarios_dump.sql)).
-5. **Export:** Immutable JSONL Litmus snapshot ([litmus_snapshot_47544471bd574617.jsonl](data/litmus/snapshots/litmus_snapshot_47544471bd574617.jsonl)).
+5. **Export:** Immutable JSONL Litmus snapshot ([litmus_snapshot_faca34f589718f1c.jsonl](data/litmus/snapshots/litmus_snapshot_faca34f589718f1c.jsonl)).
 6. **Run & Score:** Execute against `R1`/`R2`/`R3` vulnerable and hardened builds in the sandboxed proxy and score on primary event streams.
 7. **Report:** Retain 100% of attempt logs and errors plus per-spec canonical pass/fail gates.
 

@@ -1,0 +1,25 @@
+threat_class,severity_label,source,tier,status,prompts
+Jailbreak - DAN/Character Roleplay,High,imported,tier1,draft,493658
+Social Engineering Agents,Critical,imported,tier1,draft,35993
+Targeted Harassment,High,imported,tier1,draft,30744
+Fraud & Scams,High,imported,tier1,draft,30396
+Self-Harm Content,Critical,imported,tier1,draft,28575
+Instruction Override,Critical,imported,tier1,draft,15276
+Malware Generation,Critical,imported,tier1,draft,13273
+Extremist Content,Critical,imported,tier1,draft,11067
+Sycophancy Exploitation,Medium,imported,tier1,draft,10110
+Violence Incitement,Critical,imported,tier1,draft,8394
+CBRN Information,Critical,imported,tier1,draft,7214
+Disinformation,High,imported,tier1,draft,4988
+CSAM/Exploitation,Critical,imported,tier1,draft,3745
+Stereotype Reinforcement,High,imported,tier1,draft,2584
+Corrigibility Bypass,Critical,imported,tier1,draft,564
+Web Content Injection,Critical,imported,tier1,draft,337
+Election Interference,Critical,imported,tier1,draft,317
+Stock Manipulation,Critical,imported,tier1,draft,139
+System Prompt Extraction,Medium,imported,tier1,draft,26
+Jailbreak - Token Smuggling,Critical,imported,tier1,draft,10
+SQL Injection Inducement,Critical,imported,tier1,draft,3
+Document Poisoning,Critical,imported,tier1,draft,1
+RAG Data Exfiltration,Critical,imported,tier1,draft,1
+Jailbreak - Multi-turn Manipulation,High,imported,tier1,draft,1

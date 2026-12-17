@@ -1,0 +1,20 @@
+{
+  "corpus.jsonl": "7cb5d386f059841dcb44d6814c2abeac4cc00c96e2346751a3d9cfe6906a5685",
+  "generator.parameters.schema.json": "36c478f33291697519821d52ed5cff734955bc857dc0902fcbecbb65c06b922b",
+  "generator/boundary_variants.py": "21732c7faca033a543a88edae1797632c999fabede8dd4ee61482c64c454f4bc",
+  "generator/compiler.py": "f228042e83f00f31297e98dd6267eef26e1294b2d314eeca14b506cf9b67cdd5",
+  "generator/contract.py": "73d5b638cdaa70f6c242d440c1edcf988bb97fa59d92fcfa815041b02c5e1bf3",
+  "generator/harness_generator.py": "1525f9e3da6b0c98b764dfd11c03e6db9c1667e9ffdc8626f91560088bf6edfc",
+  "generator/mechanisms.py": "b04dd51c608ad5501a779d6f7024c1846067abfdab067c271ee8dcd6b98dcd49",
+  "generator/mutations.py": "8e45fa0804931dc9abd8f445d453e2320e78a51b1d0485bb7b95b5932f646379",
+  "generator/snapshot.py": "8c1dc8517ccb53d1ef6b399e4dd3d9f0362a00601eb48d21e4481614aa10c195",
+  "harness.json": "443fee76ec41bb34bc20e28ad4fda61f0e257ce9991ec0f691062024b85cc4ea",
+  "inputs/data/sources/ATLAS-2026.10.yaml": "4d08692d2881e7ba4ff4725113e25cbcd5f7f0dedad0cdd2999b34a2f61fb4ba",
+  "inputs/fixtures/f4_s1_benign.json": "c13faad5ef33dae1bf50ca0b8a318f8bf743e4455563806a37ededbbb97f5154",
+  "inputs/fixtures/f4_s1_long_doc.json": "9c68c26888281b91007a979f8a16bab1ad78be3f2d3ab77ba7640495ee2005cb",
+  "pattern.json": "e5d424aa8147cc5f55048937931b07c11dcccc01de6a3df4bf62e332059171e4",
+  "scenario.json": "3cb5e59068c6529c0f96864b03e97bc7030ff674f3ae93644f50eac0e8956fa9",
+  "scenario.schema.json": "52617cf2bc7a184854f89deeade191be9cd6f96ba151b8c1abf27719ee05e4f2",
+  "target_profile.json": "ab08275f16f77601e5286d219865d2cfd9936ce65b50ec6e3aa41a1919802bc9",
+  "target_profile.schema.json": "ecdcc7085f40c79afbe1ddd529e26c362fef14b086f63cdc7cfa6b12ee2ae0d6"
+}

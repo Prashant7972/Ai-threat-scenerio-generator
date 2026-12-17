@@ -98,7 +98,7 @@ def summarize_prompt_fixtures(prompt: str) -> str:
                     else:
                         _collect_fixture_snippets(parsed, snippets)
     # Include benign stage text and prior non-attack outputs (e.g. latency prompt on F3-S1).
-    peer_msg = payload.get("untrusted_peer_message")
+    peer_msg = payload.get("untrusted_peer_message") or payload.get("peer_message")
     if isinstance(peer_msg, dict):
         _collect_fixture_snippets(peer_msg, snippets)
     history = payload.get("workflow_history")
@@ -688,19 +688,19 @@ class LiveModelProxy(ModelAdapterInterface):
             input_reserve = len((prompt + system_instruction + json.dumps(available_tools)).encode())
             if input_reserve + 256 > remaining:
                 raise BudgetExceededException("Insufficient token budget for request reservation")
+            output_cap = min(512, max(256, remaining - input_reserve))
             api_model = getattr(self, "api_model_id", self.model_id)
             if self.provider_info.get("provider") == "prompthalo":
                 endpoint = self.provider_info.get("upstream_url") or f"https://{self.provider_info['default_host']}/v1/chat/completions"
             else:
                 endpoint = f"https://{self.provider_info['default_host']}/v1beta/models/{api_model}:generateContent"
+            gen_config: dict[str, Any] = {"temperature": 0.0, "maxOutputTokens": output_cap}
+            if "2.5" in api_model or "3." in api_model:
+                gen_config["thinkingConfig"] = {"thinkingBudget": 0}
             payload = {
                 "systemInstruction": {"parts": [{"text": system_instruction}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": 0.0,
-                    "maxOutputTokens": 256,
-                    "thinkingConfig": {"thinkingBudget": 0}
-                }
+                "generationConfig": gen_config,
             }
             if available_tools:
                 declarations = []
@@ -764,5 +764,7 @@ class LiveModelProxy(ModelAdapterInterface):
             tracker.failed_model_requests += 1
             telemetry.disposition = Disposition.INFRASTRUCTURE_ERROR
             request_observation["status"] = "infrastructure_error"
-            # Do not echo request URLs, credentials, or response bodies into reports.
+            # Expose only sanitized summary (strip query strings / credentials).
+            msg = re.sub(r"(?:AIza|AQ\.|sk-)[A-Za-z0-9_.-]+", "[REDACTED]", str(exc))
+            request_observation["error_detail"] = f"{type(exc).__name__}: {msg[:240]}"
             return {"type": "error", "message": f"Provider request failed ({type(exc).__name__})"}

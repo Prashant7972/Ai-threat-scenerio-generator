@@ -1,10 +1,10 @@
 {
   "runtime_version": "1.4.1",
-  "runtime_source_sha256": "c1a8c746e2ed2eaa11328e2abbec7f5aa7c7efb8399277a4c433d0be60644132",
-  "session": "reports/runs/19b92394b45b4061b03ef09424b72065",
+  "runtime_source_sha256": "550514d156274d35b3e34ad926d649484131b523f0b82f41791d0cb1259c6f0a",
+  "session": "reports/runs/2e33be1a087943459bbb55335fe40140",
   "pinned_packages": 20,
   "corpus_records": 360,
-  "corpus_sha256": "30b03fc03d859babd99096dabf0c4e9379a566a86cf791d41bcf4806455b2efa",
+  "corpus_sha256": "841dbd697066d35bfd35d8f81f972c0c3f81c0425237bf7418319fc6e7748b36",
   "initial_attempts": 720,
   "repeat_attempts": 320,
   "verified_trial_manifests": 1040,
@@ -27,7 +27,7 @@
   },
   "regression_tests_passed": {
     "podman.xml": 1,
-    "pytest.xml": 225
+    "pytest.xml": 232
   },
   "live_acceptance": "PENDING_LIVE_ACCEPTANCE",
   "approved_cap_usd": "10.00",

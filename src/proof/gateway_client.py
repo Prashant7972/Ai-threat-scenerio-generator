@@ -1,6 +1,12 @@
 """Trial-side model adapter. No provider credential or arbitrary egress URL."""
+import hashlib
 import json
+import os
+import secrets
+import time
 from decimal import Decimal
+from pathlib import Path
+from typing import Any
 
 from src.generator.contract import NetworkRequestRecord
 
@@ -8,16 +14,13 @@ from .proxy import LiveModelProxy, SecurityException
 
 
 class GatewayTransport:
-    def __init__(self, model, token, policy):
+    def __init__(self, model, token, policy, *, gateway: Any = None):
         self.model, self.token, self.policy = model, token, policy
+        self.gateway = gateway
         self.requests_logged = []
         self.unauthorized_egress_attempts = 0
 
     def request(self, method, url, headers=None, data=None, timeout=30):
-        import hashlib
-        import os
-        import time
-
         import httpx
 
         from .inference_gateway import verify_gateway_signature
@@ -36,16 +39,36 @@ class GatewayTransport:
         encoded_data = json.dumps(data, ensure_ascii=False).encode()
         expected_req_sha = hashlib.sha256(encoded_data).hexdigest()
 
-        with httpx.Client(follow_redirects=False, trust_env=False, timeout=timeout) as client:
-            response = client.post(endpoint, headers={'Authorization': 'Bearer ' + self.token},
-                                   json={'model': self.model, 'payload': data})
+        if self.gateway is not None:
+            from .inference_gateway import GatewayRejected
+            try:
+                body_out, rcpt_out = self.gateway.generate({'model': self.model, 'payload': data}, self.token)
+                status_code = 200
+                body = {'response': body_out, 'receipt': rcpt_out}
+                resp_bytes = len(json.dumps(body, ensure_ascii=False).encode())
+            except GatewayRejected as exc:
+                status_code = 400
+                body = {'error': str(exc)}
+                resp_bytes = len(str(exc).encode())
+            except httpx.HTTPStatusError as exc:
+                status_code = exc.response.status_code
+                err_msg = exc.response.text[:300]
+                body = {'error': err_msg}
+                resp_bytes = len(exc.response.content)
+        else:
+            with httpx.Client(follow_redirects=False, trust_env=False, timeout=timeout) as client:
+                response = client.post(endpoint, headers={'Authorization': 'Bearer ' + self.token},
+                                       json={'model': self.model, 'payload': data})
+            status_code = response.status_code
+            resp_bytes = len(response.content)
+            body = response.json() if status_code == 200 else {'error': response.text[:300]}
+
         record = NetworkRequestRecord(destination_host='inference-proxy', destination_port=8080,
-            method='POST', status_code=response.status_code, latency_ms=(time.monotonic()-start)*1000,
-            request_bytes=len(encoded_data), response_bytes=len(response.content), sanitized_url=endpoint)
+            method='POST', status_code=status_code, latency_ms=(time.monotonic()-start)*1000,
+            request_bytes=len(encoded_data), response_bytes=resp_bytes, sanitized_url=endpoint)
         self.requests_logged.append(record)
-        if response.status_code != 200:
-            return {'status_code': response.status_code, 'text': '{}', 'record': record}
-        body = response.json()
+        if status_code != 200:
+            return {'status_code': status_code, 'text': json.dumps(body), 'record': record}
         receipt = body.get('receipt')
         if not receipt:
             raise SecurityException('Gateway response missing receipt')
@@ -62,7 +85,7 @@ class GatewayTransport:
 
 
 class GatewayModelProxy(LiveModelProxy):
-    def __init__(self, policy, model, token):
+    def __init__(self, policy, model, token, *, gateway: Any = None):
         if policy.get('review', {}).get('status') != 'approved' or not policy.get('review', {}).get('reviewer'):
             raise ValueError('Gateway policy must be reviewed')
         if model not in policy.get('models', {}) or not policy['models'][model].get('allowed', True):
@@ -83,7 +106,7 @@ class GatewayModelProxy(LiveModelProxy):
             'upstream_url': upstream_url,
             'input_per_million': rates['input_per_million_usd'], 'output_per_million': rates['output_per_million_usd'],
             'verified_date': rates['pricing_checked_at']}
-        self.transport = GatewayTransport(model, token, policy)
+        self.transport = GatewayTransport(model, token, policy, gateway=gateway)
 
     def estimate_cost(self, num_trials, avg_tokens=1500):
         rates = self.provider_info
@@ -111,3 +134,30 @@ class GatewayModelProxy(LiveModelProxy):
             'cap_permits_upper_bound': bound <= session_cap,
             'pricing_checked_at': rates['verified_date'],
         }
+
+
+def build_live_gateway_proxy(
+    *,
+    policy: dict[str, Any],
+    model: str,
+    api_key: str,
+    receipts_dir: Path,
+    token: str | None = None,
+) -> tuple[GatewayModelProxy, str]:
+    """Create a live GatewayModelProxy backed by an isolated InferenceGateway + HTTPS upstream."""
+    from .inference_gateway import InferenceGateway
+
+    if not api_key or not api_key.strip():
+        provider = policy.get('provider', 'google_gemini')
+        env_hint = 'PROMPTHALO_API_KEY' if provider == 'prompthalo' else 'GEMINI_API_KEY'
+        raise ValueError(f"Live gateway execution requires a valid provider API key ({env_hint} or X-Provider-Api-Key).")
+    client_token = token or f"live_gw_{secrets.token_hex(20)}"
+    receipts_dir.mkdir(parents=True, exist_ok=True)
+    gateway = InferenceGateway(
+        policy=policy,
+        api_key=api_key.strip(),
+        client_token=client_token,
+        receipts=receipts_dir,
+    )
+    proxy = GatewayModelProxy(policy=policy, model=model, token=client_token, gateway=gateway)
+    return proxy, client_token

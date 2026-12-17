@@ -14,12 +14,15 @@ from src.generator.auto_generator import LITMUS_OUTPUT, compile_all_scenarios
 from src.generator.contract import LitmusRecord
 from src.generator.harness_generator import SafeHarnessPackage
 
-from .database import DEFAULT_DB_PATH, WORKSPACE_ROOT, ThreatScenarioDB
+from .database import DEFAULT_DB_PATH, DEFAULT_TAXONOMY_DIR, WORKSPACE_ROOT, ThreatScenarioDB
 from .dump import export_json_dump, export_sql_dump, import_db_dump
 
 
-def sync_workspace_to_db(db_path: Path = DEFAULT_DB_PATH) -> dict[str, int]:
-    """Load ATLAS catalog, AIID incidents, target profiles, scenario contracts, and 360 corpus into DB."""
+def sync_workspace_to_db(
+    db_path: Path = DEFAULT_DB_PATH,
+    taxonomy_dir: Path | None = None,
+) -> dict[str, int]:
+    """Load ATLAS catalog, AIID incidents, taxonomy export, target profiles, scenario contracts, and 360 corpus into DB."""
     catalog = load_atlas_catalog()
     incidents = load_cached_aiid_incidents()
     contracts = compile_all_scenarios()
@@ -34,6 +37,9 @@ def sync_workspace_to_db(db_path: Path = DEFAULT_DB_PATH) -> dict[str, int]:
     with ThreatScenarioDB(db_path) as db:
         db.upsert_atlas_catalog(catalog)
         db.upsert_aiid_incidents(incidents)
+        tax_path = taxonomy_dir or DEFAULT_TAXONOMY_DIR
+        if tax_path.is_dir():
+            db.sync_taxonomy_export(tax_path)
         sample_attr_path = WORKSPACE_ROOT / "data" / "sources" / "sample_attack_attribute_record.json"
         if sample_attr_path.is_file():
             db.upsert_attack_attribute_record(load_attack_attribute_record(sample_attr_path))

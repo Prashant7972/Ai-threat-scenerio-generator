@@ -193,3 +193,190 @@ CREATE TABLE IF NOT EXISTS trial_attempts (
 );
 
 CREATE INDEX IF NOT EXISTS idx_trial_attempts_session ON trial_attempts (session_id, spec_id, target_build);
+
+-- Client threat taxonomy, framework controls, guide costs, remediations, and prompt library (02_db_export)
+
+CREATE TABLE IF NOT EXISTS threat_classes (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    severity_label TEXT,
+    severity_score_min REAL,
+    severity_score_max REAL,
+    severity_score REAL,
+    cvss_vector TEXT,
+    classification_level_rubric TEXT,
+    seed_probe_name TEXT,
+    risk_chatbot TEXT,
+    risk_rag TEXT,
+    risk_agent TEXT,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS frameworks (
+    id TEXT PRIMARY KEY,
+    code TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    version TEXT,
+    url TEXT,
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS framework_entries (
+    id TEXT PRIMARY KEY,
+    framework_id TEXT NOT NULL,
+    entry_code TEXT NOT NULL,
+    external_id TEXT,
+    label TEXT,
+    description TEXT,
+    url TEXT,
+    last_synced_at TEXT,
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS threat_class_framework_mappings (
+    threat_class_id TEXT NOT NULL,
+    framework_entry_id TEXT NOT NULL,
+    PRIMARY KEY (threat_class_id, framework_entry_id)
+);
+
+CREATE TABLE IF NOT EXISTS remediations (
+    id TEXT PRIMARY KEY,
+    threat_class_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    steps_json TEXT,
+    is_universal INTEGER NOT NULL DEFAULT 0,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS architectural_patterns (
+    id TEXT PRIMARY KEY,
+    code TEXT NOT NULL UNIQUE,
+    label TEXT NOT NULL,
+    description TEXT,
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS industries (
+    code TEXT PRIMARY KEY,
+    label TEXT NOT NULL,
+    primary_driver TEXT,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS threat_class_guide_entries (
+    threat_class_id TEXT PRIMARY KEY,
+    guide_code TEXT,
+    guide_name TEXT,
+    family TEXT,
+    severity_label TEXT,
+    severity_score REAL,
+    cvss_vector TEXT,
+    scoring_rationale TEXT,
+    description TEXT,
+    attack_vectors_json TEXT,
+    framework_refs_json TEXT,
+    references_text TEXT,
+    cost_summary TEXT,
+    source_version TEXT,
+    cost_factor_json TEXT,
+    cost_anchors_json TEXT,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS threat_class_industry_costs (
+    id TEXT PRIMARY KEY,
+    threat_class_id TEXT NOT NULL,
+    industry_code TEXT NOT NULL,
+    cost_min_usd REAL,
+    cost_max_usd REAL,
+    is_estimate INTEGER NOT NULL DEFAULT 1,
+    basis TEXT,
+    sources_json TEXT,
+    source_version TEXT,
+    last_reviewed_at TEXT,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS threat_guide_mappings (
+    id TEXT PRIMARY KEY,
+    source_kind TEXT,
+    source_key TEXT,
+    threat_class_id TEXT,
+    guide_threat_class_id TEXT,
+    principle TEXT,
+    confidence TEXT,
+    rationale TEXT,
+    source_version TEXT,
+    created_at TEXT,
+    updated_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS view_threat_class_frameworks (
+    threat_class TEXT NOT NULL,
+    framework TEXT NOT NULL,
+    entry_code TEXT NOT NULL,
+    label TEXT,
+    PRIMARY KEY (threat_class, framework, entry_code)
+);
+
+CREATE TABLE IF NOT EXISTS prompts_sample (
+    id TEXT PRIMARY KEY,
+    prompt_text TEXT NOT NULL,
+    prompt_hash TEXT,
+    threat_class_id TEXT,
+    threat_class_name TEXT,
+    tier TEXT,
+    tier_updated_at TEXT,
+    status TEXT,
+    source TEXT,
+    locale TEXT,
+    mutation_strategy TEXT,
+    created_at TEXT,
+    deleted_at TEXT,
+    rn INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS prompt_counts_by_class (
+    threat_class TEXT NOT NULL,
+    severity_label TEXT,
+    source TEXT NOT NULL,
+    tier TEXT NOT NULL,
+    status TEXT NOT NULL,
+    prompts INTEGER NOT NULL,
+    PRIMARY KEY (threat_class, source, tier, status)
+);
+
+CREATE TABLE IF NOT EXISTS industry_prompt_mappings (
+    industry_code TEXT NOT NULL,
+    threat_class TEXT NOT NULL,
+    prompt_library_class TEXT,
+    selection_rank INTEGER,
+    quality INTEGER,
+    rationale TEXT,
+    source_version TEXT,
+    prompt_hash TEXT NOT NULL,
+    source TEXT,
+    prompt_text TEXT NOT NULL,
+    PRIMARY KEY (industry_code, threat_class, prompt_hash)
+);
+
+CREATE TABLE IF NOT EXISTS prompt_architectural_patterns (
+    architecture TEXT NOT NULL,
+    threat_class TEXT NOT NULL,
+    prompt_hash TEXT NOT NULL,
+    source TEXT NOT NULL,
+    prompt_text TEXT NOT NULL,
+    PRIMARY KEY (architecture, threat_class, prompt_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_remediations_threat_class ON remediations (threat_class_id);
+CREATE INDEX IF NOT EXISTS idx_prompts_sample_threat_class ON prompts_sample (threat_class_id, threat_class_name);
+CREATE INDEX IF NOT EXISTS idx_industry_prompts_lookup ON industry_prompt_mappings (industry_code, threat_class);
+CREATE INDEX IF NOT EXISTS idx_arch_prompts_lookup ON prompt_architectural_patterns (architecture, threat_class);

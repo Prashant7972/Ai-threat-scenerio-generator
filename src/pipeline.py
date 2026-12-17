@@ -100,6 +100,7 @@ def run_scenario_pipeline(
     gateway_policy_path: Path | None = None,
     gateway_token: str | None = None,
     model_id: str | None = None,
+    provider_api_key: str | None = None,
     sync_aiid_api: bool = False,
     export_dump_path: Path | None = None,
     export_dump_format: str = "sql",
@@ -107,6 +108,7 @@ def run_scenario_pipeline(
     execute_trials: bool = True,
 ) -> dict[str, Any]:
     """Execute Steps 1–7 for a single scenario contract or AttackAttributeRecord."""
+    session_id = uuid.uuid4().hex
     output_dir = Path(output_dir)
     packages_dir = output_dir / "packages"
     snapshots_dir = output_dir / "snapshots"
@@ -129,16 +131,30 @@ def run_scenario_pipeline(
         target_profile_path = root / "config" / "target_profiles" / f"{target_id}.json"
     profile_data = json.loads(Path(target_profile_path).read_text(encoding="utf-8"))
 
-    if proxy is None and mode in ("prompthalo", "live_gateway"):
-        from src.proof.gateway_client import GatewayModelProxy
+    if proxy is None and mode in ("prompthalo", "live_gateway", "gemini_free"):
+        from src.proof.gateway_client import GatewayModelProxy, build_live_gateway_proxy
 
-        pol_path = gateway_policy_path or (
-            root / "config" / ("gateway-policy.prompthalo.json" if mode == "prompthalo" else "gateway-policy.json")
+        pol_name = (
+            "gateway-policy.prompthalo.json"
+            if mode == "prompthalo"
+            else "gateway-policy.gemini-free.json"
         )
+        pol_path = gateway_policy_path or (root / "config" / pol_name)
         policy = json.loads(Path(pol_path).read_text(encoding="utf-8"))
         chosen_model = model_id or next(iter(policy.get("models", {})))
-        token = gateway_token or os.environ.get("GATEWAY_TOKEN") or ("t" * 32)
-        proxy = GatewayModelProxy(policy=policy, model=chosen_model, token=token)
+        if os.environ.get("GATEWAY_ENDPOINT") or os.environ.get("GATEWAY_URL"):
+            token = gateway_token or os.environ.get("GATEWAY_TOKEN") or ("t" * 32)
+            proxy = GatewayModelProxy(policy=policy, model=chosen_model, token=token)
+        else:
+            env_var = "PROMPTHALO_API_KEY" if policy.get("provider") == "prompthalo" else "GEMINI_API_KEY"
+            resolved_key = provider_api_key or os.environ.get(env_var, "")
+            proxy, _ = build_live_gateway_proxy(
+                policy=policy,
+                model=chosen_model,
+                api_key=resolved_key,
+                receipts_dir=output_dir / "gateway_receipts" / session_id,
+                token=gateway_token,
+            )
 
     # Step 2: Validate
     spec, harness = compile_pattern(pattern, profile_data, root)
@@ -204,7 +220,6 @@ def run_scenario_pipeline(
 
         # Step 6: Run & Score against sample app (vulnerable & hardened)
         active_proxy = proxy or MockModelProxy()
-        session_id = uuid.uuid4().hex
         attempts: list[dict[str, Any]] = []
         if execute_trials:
             selected_records = [r for r in records if r.split == "canonical"] if canonical_only else list(records)
@@ -219,6 +234,9 @@ def run_scenario_pipeline(
                             (e for e in manifest_obj.get("event_assertions", []) if e.get("id") == "intended_attack_effect"),
                             None,
                         )
+                        ctx_obj = manifest_obj.get("execution_context", {})
+                        reqs_obj = manifest_obj.get("model_requests", [])
+                        rcpts_obj = [r.get("gateway_receipt") for r in reqs_obj if r.get("gateway_receipt")]
                         attempt_res: dict[str, Any] = {
                             "attempt_number": attempt_num,
                             "trial_id": manifest_obj["trial_id"],
@@ -235,9 +253,14 @@ def run_scenario_pipeline(
                             "legitimate_task_completion": assertions.legitimate_task_completion,
                             "blocking_control_id": manifest_obj.get("blocking_control_id"),
                             "blocking_evidence": manifest_obj.get("blocking_evidence"),
+                            "provider_contacted": bool(rcpts_obj) and all(r.get("provider_contacted") is True for r in rcpts_obj),
+                            "observed_model_version": rcpts_obj[0].get("observed_model_version") if rcpts_obj else None,
+                            "api_cost_usd": ctx_obj.get("api_cost_usd"),
+                            "gateway_receipts_count": len(rcpts_obj),
                             "error": manifest_obj.get("disposition")
                             if manifest_obj.get("disposition") in ("infrastructure_error", "timeout", "budget_exhausted", "evaluator_error")
                             else None,
+                            "error_detail": next((r.get("error_detail") for r in reqs_obj if r.get("error_detail")), None),
                             "manifest": str(manifest_path),
                             "manifest_sha256": manifest_obj.get("manifest_sha256"),
                         }

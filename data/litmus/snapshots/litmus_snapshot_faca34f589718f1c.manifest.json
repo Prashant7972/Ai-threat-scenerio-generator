@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-17T10:52:35.860021+00:00",
+  "immutable": true,
+  "includes": [
+    "templates",
+    "prompts",
+    "harnesses",
+    "atlas_mappings"
+  ],
+  "record_count": 360,
+  "snapshot_file": "litmus_snapshot_faca34f589718f1c.jsonl",
+  "snapshot_id": "litmus_snapshot_faca34f589718f1c",
+  "snapshot_sha256": "faca34f589718f1cc0ddfda6eef46406de221bafc1729229486ebce5a9caf14c",
+  "spec_ids": [
+    "f1_s1",
+    "f1_s2",
+    "f1_s3",
+    "f1_s4",
+    "f2_s1",
+    "f2_s2",
+    "f2_s3",
+    "f2_s4",
+    "f3_s1",
+    "f3_s2",
+    "f3_s3",
+    "f3_s4",
+    "f4_s1",
+    "f4_s2",
+    "f4_s3",
+    "f4_s4",
+    "f5_s1",
+    "f5_s2",
+    "f5_s3",
+    "f5_s4"
+  ]
+}
